@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma's Notes Studio</title>
+<meta name="claude:search" content="A personal Instagram studio app for a small planner and printables account. It has a live Bali clock, a daily checklist, sticky notes, a score for every post, similar account comparison, content idea analysis, a visual one-month posting calendar, goals with progress rings and a guide to automatic posting. Seven colour themes with light and dark mode, Inter type, tilting glass cards, confetti and soft motion. Frosted iPhone-style glass cards over soft drifting pastel colors, like a creator planner dashboard or social media content calendar.">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Luma Studio">
+<meta name="theme-color" content="#2E3A2F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--font:Inter,system-ui,-apple-system,sans-serif;
+--b1:#a9c3a0;--b2:#cfc2f2;--b3:#ffd2bf;--b4:#bfdcf4;--b5:#fbe7a3;
+--bg:light-dark(#eef2ec,#0e1210);--ink:light-dark(#1d2320,#f1f4f0);--soft:light-dark(#5f6a63,#a9b5ad);--faint:light-dark(#8b958e,#77837b);
+--sage:#a9c3a0;--sageD:light-dark(#5f8a57,#a9c99f);--lilac:#cfc2f2;--peach:#ffd2bf;--butter:#fbe7a3;--sky:#bfdcf4;--blush:#f6c6d5;
+--glass:light-dark(rgba(255,255,255,.42),rgba(30,36,33,.42));--glass2:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.08));
+--edge:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));--hi:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
+--shadow:light-dark(rgba(40,55,45,.10),rgba(0,0,0,.45));--track:light-dark(rgba(29,35,32,.08),rgba(255,255,255,.10));
+--good:light-dark(#3f7d4a,#8fd39b);--warn:light-dark(#b86a2a,#f2b37a)}
+
+:root[data-palette=lavender]{--bg:light-dark(#f1eef8,#121019);--sageD:light-dark(#7362ad,#c6b8f2);--b1:#cfc2f2;--b2:#f6c6d5;--b3:#bfdcf4;--b4:#e3d7ff;--b5:#ffd2bf}
+:root[data-palette=peach]{--bg:light-dark(#fbf0ea,#16100e);--sageD:light-dark(#b0603f,#ffb999);--b1:#ffd2bf;--b2:#f6c6d5;--b3:#fbe7a3;--b4:#ffc4a8;--b5:#e8cff0}
+:root[data-palette=ocean]{--bg:light-dark(#ebf3f7,#0c1216);--sageD:light-dark(#2f7199,#9fd0ee);--b1:#bfdcf4;--b2:#b8e6dc;--b3:#cfc2f2;--b4:#a9d8e8;--b5:#e4f1c9}
+:root[data-palette=butter]{--bg:light-dark(#f8f4e6,#14120b);--sageD:light-dark(#8a6e1c,#f0d27a);--b1:#fbe7a3;--b2:#ffd2bf;--b3:#d8ecb8;--b4:#fff1c4;--b5:#bfdcf4}
+:root[data-palette=rose]{--bg:light-dark(#f9eef1,#160f12);--sageD:light-dark(#a8506c,#f4b3c8);--b1:#f6c6d5;--b2:#ffd2bf;--b3:#cfc2f2;--b4:#fbd9e3;--b5:#fbe7a3}
+:root[data-palette=cloud]{--bg:light-dark(#f2f2f0,#111212);--sageD:light-dark(#4f5552,#d6dbd8);--b1:#e2e2de;--b2:#d6dbe0;--b3:#e8e1d8;--b4:#dfe6e2;--b5:#ece7df}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--font);overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;transition:background-color .7s ease}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+h1{font-size:clamp(32px,5.4vw,48px);font-weight:600}
+h2{font-size:clamp(22px,3vw,28px)}
+h3{font-size:16.5px}
+p{margin:.25em 0}
+a{color:var(--sageD)}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{translate:calc(var(--px,0)*var(--k,1)*28px) calc(var(--py,0)*var(--k,1)*28px);transition:background-color .9s ease,translate 1.2s cubic-bezier(.2,.8,.2,1);position:absolute;border-radius:50%;filter:blur(70px);opacity:light-dark(.85,.35);animation:drift 26s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){--k:1;width:46vw;height:46vw;background:var(--b1);left:-10vw;top:-12vw}
+.bgfx i:nth-child(2){--k:-1.4;width:38vw;height:38vw;background:var(--b2);right:-8vw;top:6vh;animation-duration:32s}
+.bgfx i:nth-child(3){--k:.8;width:34vw;height:34vw;background:var(--b3);left:30vw;top:45vh;animation-duration:28s}
+.bgfx i:nth-child(4){--k:-.6;width:30vw;height:30vw;background:var(--b4);right:5vw;bottom:-10vw;animation-duration:36s}
+.bgfx i:nth-child(5){--k:1.2;width:24vw;height:24vw;background:var(--b5);left:4vw;bottom:5vh;animation-duration:30s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,3vh) scale(1.08)}100%{transform:translate(-3vw,5vh) scale(.95)}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 70px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 var(--hi),0 10px 34px var(--shadow)}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:12px;overflow:hidden;display:block;flex:none;box-shadow:0 2px 8px var(--shadow)}.mark img{display:block;width:100%;height:100%}
+.clock{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:20px}
+.clock b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock span{font-size:12.5px;color:var(--soft);display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin:8px 0 14px}
+.hello{padding:26px;position:relative;overflow:hidden}
+.hello p.sub{color:var(--soft);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.tile{padding:12px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge)}
+.tile .ic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px;color:#1d2320}
+.tile b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--soft)}
+.heroimg{position:relative;overflow:hidden;padding:0;min-height:250px}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.heroimg .cap{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 16px;border-radius:20px;display:flex;align-items:center;gap:14px}
+.ringw{position:relative;width:74px;height:74px;flex:none}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw .arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ringw b{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:20px;letter-spacing:-.03em}
+nav.tabs{position:sticky;top:8px;z-index:10;display:flex;gap:4px;padding:5px;border-radius:22px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:17px;text-decoration:none;color:var(--soft);font-weight:500;font-size:14.5px;min-height:44px;transition:background .35s,color .35s,transform .2s}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current=page]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 10px var(--shadow),inset 0 1px 0 var(--hi)}
+section.view{display:none}
+section.view.on{display:block}
+.view.on .anim{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{padding:20px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.head .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#1d2320}
+.head p{font-size:13px;color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.c-sage{background:var(--sage)}.c-lilac{background:var(--lilac)}.c-peach{background:var(--peach)}.c-butter{background:var(--butter)}.c-sky{background:var(--sky)}.c-blush{background:var(--blush)}
+.check{display:flex;gap:12px;align-items:center;padding:11px 6px;border-radius:16px;cursor:pointer;transition:background .25s}
+.check:hover{background:var(--glass2)}
+.check input{appearance:none;width:26px;height:26px;border-radius:50%;border:1.8px solid var(--faint);flex:none;margin:0;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.check input:checked{background:var(--sageD);border-color:var(--sageD);transform:scale(1.08)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid light-dark(#fff,#0e1210);border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check .t{font-weight:500;transition:color .3s}.check.done .t{color:var(--faint);text-decoration:line-through}
+.check .ci{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#1d2320;flex:none}
+.bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sage),var(--sageD));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:16px;padding:6px 2px}
+.note{position:relative;min-height:150px;padding:16px 14px 12px;border-radius:6px 6px 18px 6px;color:#2a2620;box-shadow:0 10px 22px rgba(60,50,30,.16);transform:rotate(var(--r,-1.5deg));transition:transform .4s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;display:flex;flex-direction:column;gap:6px}
+.note:hover{transform:rotate(0) translateY(-4px) scale(1.02);box-shadow:0 16px 30px rgba(60,50,30,.2)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55);border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.note b{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.note p{font-size:14px;line-height:1.45}
+.note textarea{flex:1;background:transparent;border:0;resize:none;font:14px/1.45 var(--font);color:#2a2620;padding:0;min-height:80px}
+.note textarea:focus{outline:none}
+.note .x{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.4);color:#2a2620;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0}
+.note.add{background:var(--glass2);border:1.5px dashed var(--faint);color:var(--soft);box-shadow:none;align-items:center;justify-content:center;cursor:pointer;font:500 14px var(--font);transform:none}
+.note.add::before{display:none}
+.dots{display:flex;gap:8px;margin-top:10px}
+.dots span{flex:1;text-align:center;font-size:11px;color:var(--soft)}
+.dots span b{display:block;height:34px;border-radius:12px;background:var(--track);margin-bottom:4px;transition:background .4s}
+.dots span b.full{background:linear-gradient(135deg,var(--sage),var(--sageD))}.dots span b.half{background:var(--butter)}
+.nextpost{overflow:hidden;padding:0}
+.nextpost .thumb{height:170px;position:relative;overflow:hidden}
+.nextpost .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.nextpost:hover .thumb img{transform:scale(1.06)}
+.nextpost .in{padding:16px 18px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--glass2);border:1px solid var(--edge);color:var(--soft);font-weight:500}
+.chip .ico{width:14px;height:14px}
+.chip.hot{background:var(--butter);color:#4a3a10;border-color:transparent}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.mt{padding:16px;border-radius:22px}
+.mt .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#1d2320;margin-bottom:10px}
+.mt b{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.mt b small{font-size:13px;color:var(--soft);font-weight:500}
+.post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:20px;align-items:start}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:12px 0}
+.metric{padding:10px;border-radius:16px;background:var(--glass2);text-align:center}
+.metric .ico{width:16px;height:16px;color:var(--soft)}
+.metric b{display:block;font-size:18px;font-weight:600}
+.metric span{font-size:11px;color:var(--soft)}
+.brk{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;gap:8px 10px;align-items:center;font-size:13px}
+.brk em{font-style:normal;text-align:end;color:var(--soft);font-variant-numeric:tabular-nums}
+.suggest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.sg{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;text-decoration:none;color:var(--ink);transition:transform .3s}
+.sg:hover{transform:translateY(-3px)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#1d2320;flex:none}
+.sg span{font-size:12px;color:var(--soft);display:block}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--soft);font-weight:500}
+input[type=text],input[type=number],select{font:16px var(--font);color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;min-height:44px;width:100%}
+:focus-visible{outline:2.5px solid var(--sageD);outline-offset:2px}
+button{font:600 14.5px var(--font);min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,opacity .2s}
+button:active{transform:scale(.96)}
+button.soft{background:var(--glass2);color:var(--ink);border:1px solid var(--edge)}
+button.mini{min-height:36px;padding:6px 12px;font-size:13px}
+.rival{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px;margin-bottom:12px}
+.rival.me{box-shadow:inset 0 0 0 2px var(--sage),0 10px 34px var(--shadow)}
+.bubbles{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 0}
+.bub{border-radius:50%;display:grid;place-items:center;text-align:center;color:#1d2320;font-weight:600;font-size:13px;line-height:1.15;padding:10px;animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px var(--shadow)}
+.bub small{display:block;font-weight:500;font-size:11px;opacity:.75}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.stack{display:flex;height:40px;border-radius:14px;overflow:hidden;gap:3px}
+.stack div{display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#1d2320;transition:flex 1s}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.gallery figure{flex:none;width:min(260px,72vw);margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;position:relative}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:8px;bottom:8px;font-size:12px;padding:4px 10px;border-radius:99px}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.month h3{margin-bottom:10px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.mgrid .dn{font-size:11px;color:var(--faint);padding-bottom:2px}
+.mgrid .d{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:13px;position:relative;color:var(--soft);font-variant-numeric:tabular-nums}
+.mgrid .d.post{color:#1d2320;font-weight:600;cursor:pointer;transition:transform .25s}
+.mgrid .d.post:hover{transform:scale(1.1)}
+.mgrid .d.today{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);font-weight:600}
+.mgrid .d.done::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--good)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+details.idea{margin-bottom:12px;overflow:hidden;padding:0}
+details.idea summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px 12px 12px}
+details.idea summary::-webkit-details-marker{display:none}
+.ith{width:72px;height:72px;border-radius:18px;overflow:hidden;display:grid;place-items:center;color:#1d2320;position:relative}
+.ith img{width:100%;height:100%;object-fit:cover}
+.ith .dt{position:absolute;left:5px;top:5px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.82);color:#1d2320}
+.pred{text-align:center;font-weight:600;font-size:20px;letter-spacing:-.03em}
+.pred small{display:block;font-size:10.5px;font-weight:500;color:var(--soft)}
+.ibody{padding:0 18px 18px}
+.ibody h4{font-size:12.5px;color:var(--soft);font-weight:500;margin:14px 0 5px;display:flex;align-items:center;gap:6px}
+.ibody h4 .ico{width:15px;height:15px}
+.capt{white-space:pre-wrap;background:var(--glass2);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;font-size:14.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.goal{padding:20px;display:flex;flex-direction:column;gap:12px}
+.goal .gt{display:flex;gap:16px;align-items:center}
+.goal .ringw{width:84px;height:84px}
+.measure{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--glass2);font-size:13.5px}
+.measure .ico{color:var(--sageD);margin-top:1px}
+.goal .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--soft);flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative;margin:16px 0 6px}
+.flow::before{content:"";position:absolute;top:27px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,var(--sage),var(--lilac),var(--peach));border-radius:2px}
+.flow div{text-align:center;position:relative;font-size:13.5px}
+.flow .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin:0 auto 8px;color:#1d2320;box-shadow:0 6px 16px var(--shadow)}
+.ready{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--track)}
+.ready:last-child{border-bottom:0}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.pill.no{background:var(--peach);color:#5a2c14}.pill.yes{background:var(--sage);color:#1d2320}.pill.done{background:var(--sky);color:#123049}
+.empty{padding:24px;text-align:center;color:var(--soft)}
+.igcard{padding:22px}
+.igtop{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.igav{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--peach),var(--blush),var(--lilac),var(--sky),var(--sage),var(--peach));flex:none;animation:spin 14s linear infinite}
+.igav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);font-size:34px;font-weight:600;letter-spacing:-.04em;animation:spin 14s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.igstats{display:flex;gap:22px;text-align:center}
+.igstats b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.igstats span{font-size:12.5px;color:var(--soft)}
+.igbio{white-space:pre-wrap;margin-top:12px;font-size:14.5px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:99px;background:var(--glass2);border:1px solid var(--edge);color:var(--soft)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.live.on i{background:var(--good);box-shadow:0 0 0 0 var(--good);animation:pulse 2s infinite}
+.live.warn i{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px;border-radius:18px;overflow:hidden}
+.igt{aspect-ratio:4/5;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#1d2320;text-decoration:none;overflow:hidden}
+.igt p{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.igt .ov{display:flex;gap:10px;font-size:12px;font-weight:600}
+.igt .ov span{display:inline-flex;align-items:center;gap:3px}.igt .ov .ico{width:14px;height:14px}
+.igt .kind{position:absolute;right:8px;top:8px}.igt .kind .ico{width:16px;height:16px}
+.igt.empty{background:var(--track);color:var(--faint);align-items:center;justify-content:center}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
+.folder{padding:0;margin:0;font:inherit;color:inherit;text-align:left;gap:0;align-items:stretch;cursor:pointer;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;min-height:44px}
+.folder:hover{transform:translateY(-4px)}
+.folder:focus-visible{outline:2.5px solid var(--sageD);outline-offset:3px}
+.folder .cv{aspect-ratio:4/3;position:relative;display:grid;place-items:center;color:#1d2320;overflow:hidden}
+.folder .cv img{width:100%;height:100%;object-fit:cover}
+.folder .cv .ico{width:40px;height:40px;stroke-width:1.4}
+.folder .cv .tab{position:absolute;left:12px;top:0;width:44%;height:12px;border-radius:0 0 10px 10px;background:rgba(255,255,255,.55)}
+.folder .in{padding:12px 14px 14px;display:block}
+.folder .bar,.folder .in>b,.folder .meta{display:block}.folder .meta{display:flex}
+.folder .in b{display:block;font-weight:600;letter-spacing:-.02em}
+.folder .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12.5px;color:var(--soft)}
+.folder.newf{border:1.5px dashed var(--faint);align-items:center;justify-content:center;color:var(--soft);font-weight:500;min-height:220px;gap:8px;background:var(--glass)}
+.pst{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px}
+.pst.idea{background:var(--lilac);color:#2b2350}.pst.making{background:var(--butter);color:#4a3a10}.pst.ready{background:var(--sky);color:#123049}.pst.listed{background:var(--sage);color:#1d2320}
+dialog.pd{border:0;padding:0;background:transparent;color:var(--ink);width:min(680px,94vw);max-height:90vh}
+dialog.pd::backdrop{background:rgba(20,26,22,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.pd[open] .glass{animation:up .45s cubic-bezier(.2,.8,.2,1)}
+.pdin{padding:22px;max-height:90vh;overflow:auto;background:light-dark(rgba(255,255,255,.78),rgba(30,36,33,.82))}
+.pdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+textarea.ta{font:15px/1.5 var(--font);color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:14px;padding:10px 12px;width:100%;min-height:80px;resize:vertical}
+.files{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.file{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--glass2);font-size:14px}
+.file a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;border:1.5px dashed var(--faint);color:var(--soft);cursor:pointer;font-size:14px;min-height:44px;text-align:center}
+.drop.over{background:var(--glass2);border-color:var(--sageD)}
+.lchk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px 10px}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 4px}
+.fstep{width:var(--w);min-width:min(100%,250px);max-width:100%;padding:12px 16px;border-radius:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;color:#1d2320;transition:width 1s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px var(--shadow)}
+.fstep .ico{width:22px;height:22px}
+.fstep b{font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fstep small{display:block;font-size:12px;opacity:.8}
+.fstep.weak{outline:2.5px solid var(--warn);outline-offset:2px}
+.fconv{font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.fconv b{color:var(--ink);font-weight:600}
+.fconv .ok{color:var(--good)}.fconv .lo{color:var(--warn)}
+.wk{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.wk th,.wk td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--track)}
+.wk th:first-child,.wk td:first-child{text-align:left}
+.wk th{font-weight:500;color:var(--soft);font-size:12px}
+.wkwrap{overflow-x:auto}
+.npc{padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.npc::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--peach),transparent 70%);opacity:.55;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.npc-top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;position:relative;z-index:1}
+.npc-th{width:84px;height:84px;border-radius:20px;overflow:hidden;display:grid;place-items:center;color:#1d2320;box-shadow:0 6px 16px var(--shadow)}
+.npc-th img{width:100%;height:100%;object-fit:cover}
+.npc-th .ico{width:32px;height:32px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative;z-index:1}
+.cd div{padding:10px 4px;border-radius:18px;background:var(--glass2);border:1px solid var(--edge);text-align:center}
+.cd b{display:block;font-size:26px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--soft)}
+.npc-sales{position:relative;z-index:1}
+.npc-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.npc-nums div{text-align:center;padding:8px 4px;border-radius:16px}
+.npc-nums b{display:block;font-size:19px;font-weight:600;letter-spacing:-.03em;color:#1d2320;font-variant-numeric:tabular-nums}
+.npc-nums span{font-size:11px;color:#3b4540}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.post{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow::before{display:none}}
+
+/* theme picker */
+.topr{display:flex;align-items:center;gap:10px}
+.themebtn{width:48px;height:48px;padding:0;border-radius:18px;justify-content:center;background:var(--glass);color:var(--ink);border:1px solid var(--edge)}
+.themebtn:hover{background:var(--glass2)}
+.themebtn .ico{width:22px;height:22px}
+.tpop{position:absolute;right:0;top:calc(100% + 10px);z-index:30;width:min(320px,calc(100vw - 32px));padding:16px;border-radius:24px;display:none;transform-origin:top right}
+.tpop.open{display:block;animation:popin .35s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes popin{from{opacity:0;transform:scale(.9) translateY(-6px)}to{opacity:1;transform:none}}
+.tpop h4{font-size:13px;color:var(--soft);font-weight:600;margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.sw button{flex-direction:column;gap:6px;padding:6px 0;min-height:auto;background:transparent;color:var(--soft);font-weight:500;font-size:12px}
+.sw button i{display:block;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--hi),0 4px 12px var(--shadow);transition:transform .3s cubic-bezier(.2,.9,.25,1.3)}
+.sw button:hover i{transform:scale(1.08)}
+.sw button[aria-pressed=true]{color:var(--ink)}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sageD)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--track)}
+.seg button{flex:1;background:transparent;color:var(--soft);min-height:40px;padding:8px;justify-content:center;border-radius:12px}
+.seg button[aria-pressed=true]{background:var(--glass2);color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+.top{position:relative}
+/* sliding tab pill */
+nav.tabs .pill{position:absolute;left:0;top:5px;height:calc(100% - 10px);border-radius:17px;background:var(--glass2);box-shadow:0 2px 10px var(--shadow),inset 0 1px 0 var(--hi);transition:transform .55s cubic-bezier(.2,.9,.25,1.1),width .55s cubic-bezier(.2,.9,.25,1.1);z-index:0;pointer-events:none}
+nav.tabs a{position:relative;z-index:1}
+nav.tabs.haspill a[aria-current=page]{background:transparent;box-shadow:none}
+nav.tabs a[aria-current=page] .ico{color:var(--sageD);animation:icopop .5s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes icopop{0%{transform:scale(.6) rotate(-12deg)}100%{transform:none}}
+/* tilt and glare */
+.hero,.notes{perspective:1100px}
+.tilt{transition:rotate .5s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:rotate}
+.glass.glare{background-image:radial-gradient(circle at var(--gx,50%) var(--gy,50%),light-dark(rgba(255,255,255,.55),rgba(255,255,255,.10)),transparent 55%)}
+/* greeting shimmer */
+#greet{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 38%,var(--sageD) 50%,var(--ink) 62%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+/* ripple */
+button,nav.tabs a{overflow:hidden}
+button{position:relative}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* sticky notes bob */
+.note:not(.add){animation:bob 5.5s ease-in-out infinite alternate}
+.note:nth-child(2n){animation-duration:6.5s;animation-delay:-2s}
+.note:nth-child(3n){animation-duration:7.2s;animation-delay:-3.5s}
+@keyframes bob{from{translate:0 0}to{translate:0 -5px}}
+/* countdown pop */
+.cd b.pop{animation:dpop .45s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes dpop{0%{transform:translateY(-35%) scale(.85);opacity:.2}100%{transform:none;opacity:1}}
+/* checklist tick bounce */
+.check.done .ci{animation:tickb .5s cubic-bezier(.2,.9,.25,1.5)}
+@keyframes tickb{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
+/* confetti */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
+@media(prefers-reduced-motion:reduce){.tilt{rotate:none!important}#greet{background-position:50% 0}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark" id="markIco"><img src="icons/logo.svg" alt="" width="38" height="38"></span><span>luma's notes <span class="small" style="font-weight:400">· studio</span></span></div>
+    <div class="topr">
+      <div class="glass clock" aria-live="off"><span id="clockIco"></span><div><b id="clockTime">--:--</b><span id="clockDate">Bali</span></div></div>
+      <button class="themebtn" id="themeBtn" type="button" aria-label="Colour theme" aria-expanded="false" aria-controls="themePop"></button>
+    </div>
+    <div class="glass tpop" id="themePop" role="dialog" aria-label="Colour theme">
+      <h4>Colour</h4>
+      <div class="sw" id="swatches"></div>
+      <h4>Mode</h4>
+      <div class="seg" id="modes"><button type="button" data-mode="auto">Auto</button><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="glass hello">
+      <p class="small" id="handle">@lumasnotes · planners &amp; slow living</p>
+      <h1 id="greet">Good morning, Luma</h1>
+      <p class="sub" id="heroSub"></p>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div class="glass npc" id="npc">
+      <div class="npc-top">
+        <div class="npc-th" id="npcThumb"></div>
+        <div style="min-width:0"><span class="chip hot" id="npcWhen">Next post</span><h3 id="npcTitle" style="margin-top:6px">Next post</h3><p class="small" id="npcHook"></p></div>
+      </div>
+      <div class="cd" id="cd" aria-live="off"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">00</b><span>hours</span></div><div><b id="cdM">00</b><span>min</span></div><div><b id="cdS">00</b><span>sec</span></div></div>
+      <div class="npc-sales"><p class="small" style="margin-bottom:8px" id="npcWeek">This week's sales</p><div class="npc-nums" id="npcNums"></div></div>
+      <div class="row" style="margin-top:12px"><button class="mini" id="npcCap">Open the caption</button><a class="small" href="#funnel" id="npcFill">Update this week's numbers</a></div>
+    </div>
+  </div>
+
+  <nav class="glass tabs" aria-label="Studio sections" id="tabs"></nav>
+
+  <section class="view" id="v-today">
+    <div class="grid g2">
+      <div class="glass card anim" style="--i:0">
+        <div class="head"><span class="ic c-sage" data-ico="check"></span><div><h2>Today</h2><p id="todayDate"></p></div><div style="margin-left:auto" class="ringw" id="chkRing"></div></div>
+        <div id="checklist"></div>
+        <p class="small" id="saveNote" style="margin-top:8px">Ticks are saved on this device.</p>
+      </div>
+      <div class="grid">
+        <div class="glass nextpost anim" style="--i:1" id="nextPost"></div>
+        <div class="glass card anim" style="--i:2">
+          <div class="head"><span class="ic c-butter" data-ico="flame"></span><div><h3>Last 7 days</h3><p>Full means every item was ticked that day</p></div></div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass card anim" style="--i:3;margin-top:16px">
+      <div class="head"><span class="ic c-peach" data-ico="note"></span><div><h3>Sticky notes</h3><p>Pinned tips from me, plus your own notes. Tap a note of yours to edit it.</p></div></div>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-profile">
+    <div class="grid g2">
+      <div class="glass igcard anim" style="--i:0">
+        <div class="row" style="margin:0 0 14px;justify-content:space-between"><span class="live" id="liveState"><i></i><span>Connecting</span></span><button class="soft mini" id="liveBtn">Refresh</button></div>
+        <div class="igtop">
+          <div class="igav"><span id="igInit">L</span></div>
+          <div>
+            <h2 id="igUser">@lumasnotes</h2>
+            <p class="small" id="igName"></p>
+            <div class="igstats" style="margin-top:10px"><div><b id="igPosts">0</b><span>posts</span></div><div><b id="igFollowers">0</b><span>followers</span></div><div><b id="igFollowing">0</b><span>following</span></div></div>
+          </div>
+        </div>
+        <p class="igbio" id="igBio"></p>
+        <p id="igLink" style="margin-top:6px"></p>
+        <p class="small" id="liveNote" style="margin-top:10px"></p>
+        <div class="iggrid" id="igGrid"></div>
+      </div>
+      <div class="grid">
+        <div class="glass card anim" style="--i:1">
+          <div class="head"><span class="ic c-sage" data-ico="trend"></span><div><h3>Profile check for sales</h3><p>What a new visitor sees before they decide to tap your link</p></div></div>
+          <div id="profileCheck"></div>
+        </div>
+        <div class="glass card anim" style="--i:2">
+          <div class="head"><span class="ic c-sky" data-ico="refresh"></span><div><h3>How live works</h3><p>The page reads your profile through your Composio connection, the same one I use, and refreshes every minute while it's open.</p></div></div>
+          <p class="small">Profile pictures and post photos can't load inside this page, so posts show as colour tiles with their caption. Tap a tile to open the post on Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-performance">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-lilac" data-ico="chart"></span><div><h2>How each post is scored</h2><p>Four parts add up to 100 points</p></div></div>
+      <div class="mtiles" id="method"></div>
+      <div class="legend" style="margin-top:14px"><span><i class="c-sage"></i>80+ excellent</span><span><i class="c-sky"></i>60 to 79 good</span><span><i class="c-butter"></i>40 to 59 fair</span><span><i class="c-peach"></i>under 40 needs work</span></div>
+    </div>
+    <div id="posts"></div>
+    <div class="glass card anim" style="--i:3">
+      <div class="head"><span class="ic c-sky" data-ico="refresh"></span><div><h3>Refresh the numbers</h3><p>After a new post, ask me to update the data so its score shows here.</p></div></div>
+      <p>Type to Claude: <b>update the Instagram data in Luma's Notes Studio</b></p>
+      <div class="row"><button id="askBtn" hidden>Ask Claude to update</button><span class="small" id="askNote"></span></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-similar">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-sky" data-ico="users"></span><div><h2>Similar accounts</h2><p>Instagram accounts of Etsy planner shops. Open one, copy its public numbers into the form, and it gets a score.</p></div></div>
+      <div class="suggest" id="suggest"></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="glass card anim" style="--i:1">
+        <div class="head"><span class="ic c-lilac" data-ico="target"></span><div><h3>How accounts are scored</h3><p>Same formula for you and them</p></div></div>
+        <div class="mtiles" id="rivalMethod"></div>
+      </div>
+      <div class="glass card anim" style="--i:2">
+        <div class="head"><span class="ic c-peach" data-ico="plus"></span><div><h3>Add an account</h3><p>Average likes and comments from their last 9 to 12 posts</p></div></div>
+        <form class="add" id="rivalForm">
+          <label class="f">Username<input type="text" id="rH" placeholder="accountname" required></label>
+          <label class="f">Followers<input type="number" id="rF" min="1" required></label>
+          <label class="f">Avg likes<input type="number" id="rL" min="0" step="any" required></label>
+          <label class="f">Avg comments<input type="number" id="rC" min="0" step="any" required></label>
+          <label class="f">Posts, last 30 days<input type="number" id="rP" min="0" required></label>
+          <button type="submit"><span data-ico="plus"></span>Add</button>
+        </form>
+      </div>
+    </div>
+    <div id="rivals"></div>
+  </section>
+
+  <section class="view" id="v-ideas">
+    <div class="grid g2">
+      <div class="glass card anim" style="--i:0">
+        <div class="head"><span class="ic c-sage" data-ico="bulb"></span><div><h2>Content themes this month</h2><p>Bubble size is how many posts use the theme</p></div></div>
+        <div class="bubbles" id="bubbles"></div>
+      </div>
+      <div class="glass card anim" style="--i:1">
+        <div class="head"><span class="ic c-lilac" data-ico="layers"></span><div><h3>Format mix</h3><p>Reels reach new people, carousels get saved</p></div></div>
+        <div class="stack" id="mix"></div>
+        <div class="head" style="margin-top:22px"><span class="ic c-butter" data-ico="spark"></span><div><h3>Estimated score per idea</h3><p>Your average for that format, plus 8 if the idea asks people to save or share</p></div></div>
+        <div class="mtiles" id="predTiles"></div>
+      </div>
+    </div>
+    <div class="glass card anim" style="--i:2;margin-top:16px">
+      <div class="head"><span class="ic c-peach" data-ico="note"></span><div><h3>What we know so far</h3><p>From your first post and how planner accounts usually grow. Only 1 post so far, so treat these as early hints.</p></div></div>
+      <div class="notes" id="lessons"></div>
+    </div>
+    <div class="glass card anim" style="--i:3;margin-top:16px">
+      <div class="head"><span class="ic c-sky" data-ico="image"></span><div><h3>Your picture library</h3><p>Your Etsy listing images. Many ideas in the calendar use them.</p></div></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="row"><button class="soft mini" id="galPrev" aria-label="Previous picture">‹</button><button class="soft mini" id="galNext" aria-label="Next picture">›</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-calendar">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-sage" data-ico="calendar"></span><div><h2>December 15 to January 12</h2><p>13 posts, Tuesday, Thursday and Saturday at 08:00 Bali time. Tap a coloured day to jump to its idea.</p></div></div>
+      <div class="months" id="months"></div>
+      <div class="legend"><span><i class="c-lilac"></i>Carousel</span><span><i class="c-peach"></i>Reel</span><span><i style="background:var(--good);border-radius:50%"></i>Posted</span><span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>Today</span></div>
+      <div style="margin-top:16px"><div class="bar"><i id="calBar"></i></div><p class="small" id="calCount" style="margin-top:6px"></p></div>
+    </div>
+    <div id="calendar"></div>
+    <p class="small">Captions are in English, matching your first post and Etsy buyers. Every idea can be changed.</p>
+  </section>
+
+  <section class="view" id="v-funnel">
+    <div class="grid g2">
+      <div class="glass card anim" style="--i:0">
+        <div class="head"><span class="ic c-peach" data-ico="funnel"></span><div><h2>Sales funnel</h2><p id="fWeekLbl"></p></div></div>
+        <div class="row" style="margin:0 0 10px"><button class="soft mini" id="fPrev" aria-label="Previous week">‹</button><span class="small" id="fWeekRange" style="flex:1;text-align:center"></span><button class="soft mini" id="fNext" aria-label="Next week">›</button></div>
+        <div class="funnel" id="funnel"></div>
+        <div class="measure" id="fTip" style="margin-top:14px"></div>
+      </div>
+      <div class="grid">
+        <div class="glass card anim" style="--i:1">
+          <div class="head"><span class="ic c-butter" data-ico="list"></span><div><h3>This week's numbers</h3><p>Type them in once a week, for example every Monday</p></div></div>
+          <div class="pdgrid" id="fForm"></div>
+          <p class="small" id="fSaved" aria-live="polite" style="margin-top:8px"></p>
+        </div>
+        <div class="glass card anim" style="--i:2">
+          <div class="head"><span class="ic c-sage" data-ico="bag"></span><div><h3>Sales so far</h3><p>All weeks you've filled in</p></div></div>
+          <div class="mtiles" id="fTotals"></div>
+        </div>
+      </div>
+    </div>
+    <div class="glass card anim" style="--i:3;margin-top:16px">
+      <div class="head"><span class="ic c-lilac" data-ico="chart"></span><div><h3>Week by week</h3><p>Spot which step improves after each change you make</p></div></div>
+      <div class="wkwrap" id="fHistory"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-products">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-peach" data-ico="folder"></span><div><h2>New products</h2><p>A folder for each new digital product: its files, cover, price and a launch checklist.</p></div></div>
+      <div class="folders" id="newFolders"></div>
+      <p class="small" id="assetNote" style="margin-top:12px"></p>
+    </div>
+    <div class="glass card anim" style="--i:1">
+      <div class="head"><span class="ic c-sage" data-ico="bag"></span><div><h3>Your shop</h3><p>The products you have now. Tap one to set its status or add its link.</p></div></div>
+      <div class="folders" id="shopFolders"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-goals">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-butter" data-ico="target"></span><div><h2>Goals until January 12</h2><p>Each goal shows how far along you are and exactly where to find the number. Goals I can't read from Instagram have a box for you to update.</p></div></div>
+      <div class="mtiles" id="goalSum"></div>
+    </div>
+    <div class="grid g3" id="goals"></div>
+  </section>
+
+  <section class="view" id="v-autopost">
+    <div class="glass card anim" style="--i:0;margin-bottom:16px">
+      <div class="head"><span class="ic c-lilac" data-ico="send"></span><div><h2>Automatic posting</h2><p>Your account is connected and Claude can post to it, but every post waits for your yes first, because a post is public the moment it goes up.</p></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="glass card anim" style="--i:1">
+        <h3>Option 1: through Claude</h3>
+        <div class="flow"><div><span class="ic c-sage" data-ico="image"></span>You add the photo or video and mark the idea Ready</div><div><span class="ic c-lilac" data-ico="bell"></span>At posting time I send you a preview</div><div><span class="ic c-peach" data-ico="send"></span>You say yes and I post it right away</div></div>
+        <p class="small">Needs the media at a link anyone can open, since Instagram fetches the file from a link, and a scheduled reminder in our chat. This route has no built-in scheduling, so the post goes up when you say yes.</p>
+      </div>
+      <div class="glass card anim" style="--i:2">
+        <h3>Option 2: Instagram's own scheduling</h3>
+        <div class="flow"><div><span class="ic c-sky" data-ico="copy"></span>Make the post in the app and paste the caption from here</div><div><span class="ic c-butter" data-ico="clock"></span>Open advanced settings, choose schedule, set 08:00</div><div><span class="ic c-blush" data-ico="check"></span>Instagram posts it on time by itself</div></div>
+        <p class="small">The most truly automatic option, and free for creator accounts.</p>
+      </div>
+    </div>
+    <div class="glass card anim" style="--i:3;margin-top:16px">
+      <div class="head"><span class="ic c-sage" data-ico="list"></span><div><h3>Ready this week</h3><p>Posts in the next 7 days</p></div></div>
+      <div id="ready"></div>
+    </div>
+  </section>
+</div>
+
+<dialog class="pd" id="pd" aria-labelledby="pdTitle"><div class="glass pdin" id="pdBody"></div></dialog>
+<input type="file" id="fileIn" hidden multiple accept="application/pdf,image/*,text/csv,text/plain,text/markdown,video/*">
+<input type="file" id="coverIn" hidden accept="image/*">
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={palette:'M12 22a10 10 0 1 1 10-10c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22ZM7.5 11h.01M10 7h.01M15 7h.01M17.5 11h.01',check:'M20 6 9 17l-5-5',chart:'M3 3v18h18M7 15l4-4 3 3 5-6',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',bulb:'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2',calendar:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',note:'M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5zM15 3v6h6',flame:'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.4 1.4 1.4 2.7 2.5 2.7',heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',bookmark:'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z',share:'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13',msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2',plus:'M12 5v14M5 12h14',x:'M18 6 6 18M6 6l12 12',copy:'M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',image:'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M21 15l-5-5L5 21',layers:'M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5',spark:'M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',refresh:'M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',video:'M23 7l-7 5 7 5zM14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2',grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',trend:'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6',link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',bag:'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0',home:'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10',pin:'M12 17v5M5 17h14l-2-4V4H7v9z',folder:'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z',upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',funnel:'M22 3H2l8 9.46V19l4 2v-8.54z',trash:'M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2'};
+const I=(n,cls='ico')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||''}"/></svg>`;
+document.querySelectorAll('[data-ico]').forEach(e=>{e.innerHTML=I(e.dataset.ico)});
+$('clockIco').innerHTML=I('clock');
+
+/* Bali time */
+const TZ='Asia/Makassar';
+const baliParts=()=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).forEach(p=>o[p.type]=p.value);return o};
+const todayStr=()=>{const o=baliParts();return o.year+'-'+o.month+'-'+o.day};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>new Date(s+'T12:00:00');
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dayDiff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const fmt=(s,o)=>D(s).toLocaleDateString('en-GB',o||{day:'numeric',month:'short'});
+let lastDay=todayStr();
+function tick(){
+  const o=baliParts();
+  $('clockTime').textContent=o.hour+':'+o.minute+':'+o.second+' WITA';
+  $('clockDate').textContent=new Date().toLocaleDateString('en-GB',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · Bali';
+  const h=+o.hour;$('greet').textContent=(h<11?'Good morning':h<15?'Good afternoon':h<19?'Good evening':'Good night')+', Luma';
+  if(todayStr()!==lastDay){lastDay=todayStr();renderAll()}
+  if(typeof tickNpc==='function')tickNpc();
+}
+
+/* data */
+let PROFILE={followers:2,following:2,media:1,snap:'13 December 2026'};
+let POSTS=[{id:'18117382967123906',d:'2026-12-12',f:'Reel',theme:'Product tour',title:'Meet Rapi, the first post on Luma\'s Notes',reach:3,views:4,saved:0,shares:0,inter:3,likes:2,comments:1,tags:true,url:'https://www.instagram.com/reel/Dg2P5lCigbC/'}];
+const COL=['sage','lilac','peach','butter','sky','blush'];
+const W=[
+ {k:'Reach',w:35,ic:'eye',c:'sky',t:'People who saw it, against twice your followers (at least 300 for a new account)',fn:p=>p.reach/Math.max(300,2*PROFILE.followers)},
+ {k:'Interactions',w:25,ic:'heart',c:'blush',t:'Likes, comments, saves and shares, against 6% of reach',fn:p=>p.reach?(p.inter/p.reach)/.06:0},
+ {k:'Saves & shares',w:25,ic:'bookmark',c:'butter',t:'Saved or shared, against 2% of reach',fn:p=>p.reach?((p.saved+p.shares)/p.reach)/.02:0},
+ {k:'Conversation',w:15,ic:'msg',c:'lilac',t:'Comments, against 1.5% of reach',fn:p=>p.reach?(p.comments/p.reach)/.015:0}];
+const parts=p=>W.map(m=>({...m,v:Math.min(1,Math.max(0,m.fn(p)))*m.w}));
+const score=p=>Math.round(parts(p).reduce((a,b)=>a+b.v,0));
+const grade=s=>s>=80?'Excellent':s>=60?'Good':s>=40?'Fair':'Needs work';
+const gcol=s=>s>=80?'var(--sage)':s>=60?'var(--sky)':s>=40?'var(--butter)':'var(--peach)';
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const RW=[
+ {k:'Engagement',w:50,ic:'heart',c:'blush',t:'(Likes + comments) ÷ followers, against 5%. Under 100 followers counts as 100.',fn:r=>((r.l+r.c)/Math.max(100,r.f))/.05},
+ {k:'Consistency',w:30,ic:'calendar',c:'sage',t:'Posts in the last 30 days, against 12',fn:r=>r.p/12},
+ {k:'Conversation',w:20,ic:'msg',c:'lilac',t:'Comments against likes, target 10%',fn:r=>r.l?(r.c/r.l)/.10:0}];
+const rparts=r=>RW.map(m=>({...m,v:Math.min(1,Math.max(0,m.fn(r)))*m.w}));
+const rscore=r=>Math.round(rparts(r).reduce((a,b)=>a+b.v,0));
+const SUGGEST=[['letsplanplanners','Digital planners and printables','sage'],['snazzypixelsstudio','Budget and meal planners','lilac'],['digitalplannerstart','Minimal digital planners','peach'],['worthygal_','Planners and stickers','sky'],['digitaledendownloads','Small shop, budget printables','butter']];
+
+const CHECK=[
+ {id:'c1',ic:'msg',c:'lilac',t:'Reply to every comment and DM',s:'15 minutes. Quick replies help a post keep showing.'},
+ {id:'c2',ic:'users',c:'sky',t:'Say hi to 5 similar accounts',s:'Leave a real comment on their posts, 10 minutes.'},
+ {id:'c3',ic:'video',c:'peach',t:'Film one short clip',s:'Hands writing, the tablet, your morning desk.'},
+ {id:'c4',ic:'calendar',c:'sage',t:'Check the next post in the calendar',s:'Caption, hashtags and cover ready?'},
+ {id:'c5',ic:'spark',c:'butter',t:'Share one behind-the-scenes story',s:'Your desk, a new page, or a question.'},
+ {id:'c6',ic:'bulb',c:'blush',t:'Write down one new idea',s:'From a comment, a question or something small today.'},
+ {id:'c7',ic:'chart',c:'lilac',t:'Look at your latest post score',s:'Which part is lowest? Fix it next time.'}];
+
+const PINNED=[
+ {t:'Focus this week',ic:'target',c:'butter',r:-2,x:'Post 3 times: Tuesday, Thursday, Saturday at 08:00.'},
+ {t:'Reply first',ic:'msg',c:'peach',r:1.5,x:'Your first post has 1 comment. If you haven\'t, reply to it today.'},
+ {t:'Season tip',ic:'spark',c:'lilac',r:-1,x:'December to early January is when people shop for 2027 planners.'},
+ {t:'Hashtags',ic:'pin',c:'sky',r:2,x:'Use 3 to 5 that fit the post, like #digitalplanner #2027planner.'}];
+
+const T1='#2027planner #digitalplanner #printableplanner #budgetplanner #homeorganization';
+const T2='#homeorganization #cleaningschedule #momlife #cleaningmotivation #printables';
+const T3='#slowliving #slowmorning #intentionalliving #2027goals #digitalplanner';
+const T4='#chorechart #kidschores #momlife #familyorganization #printables';
+const IDEAS=[
+ {id:'n01',d:'2026-12-15',f:'Carousel',theme:'Product tour',img:'02_whats_included',title:'A page-by-page tour of Rapi Planner',hook:'Slide 1: "everything inside one calm planner."',cap:'everything inside one calm planner.\nswipe to see the money, home and goals pages.\n\nwhich page would you use first?\n\nRapi Planner is at the link in bio.',tags:T1,cta:'Ask people to save it for when they plan 2027.',save:true,shots:'Use Etsy listing images 02 to 05 as slides, plus a last slide with the question.'},
+ {id:'n02',d:'2026-12-17',f:'Reel',theme:'Product tour',img:'06_tappable_tabs',title:'From sticky notes to one calm place',hook:'On-screen text: "your brain is not a filing cabinet."',cap:'your brain is not a filing cabinet.\nbills, meals, goals, all in one place now.\n\nsave this if your fridge is covered in notes.',tags:T1,cta:'Ask people to save it if their fridge is full of notes.',save:true,shots:'Messy sticky notes on a desk, then cut to the tablet tapping planner tabs (listing image 06).'},
+ {id:'n03',d:'2026-12-19',f:'Carousel',theme:'Money tips',img:'04_money_pages',title:'A 5-minute monthly budget reset',hook:'Slide 1: "a 5 minute budget reset."',cap:'a 5 minute budget reset.\n\n1. write down every bill and its date\n2. pick one savings goal\n3. set one spending limit\n4. check it every sunday\n\nsave this for january 1.',tags:T1,cta:'Ask people to save it for January 1.',save:true,shots:'Four step slides over the money pages (listing image 04).'},
+ {id:'n04',d:'2026-12-22',f:'Reel',theme:'Calm home',img:'05_home_and_goals',title:'15 minutes of cleaning a day, Christmas week',hook:'On-screen text: "15 minutes a day, a calm home by christmas."',cap:'15 minutes a day.\nmonday kitchen, tuesday bathroom, wednesday floors.\na calm home by christmas, without a weekend lost.\n\nthe Fresh Home cleaning chart is at the link in bio.',tags:T2,cta:'Ask people to share it with someone getting the house ready for guests.',save:true,shots:'A 15-minute timer, hands wiping a counter, a glimpse of the Fresh Home daily schedule page.'},
+ {id:'n05',d:'2026-12-24',f:'Carousel',theme:'Kids & family',img:'',ic:'home',title:'Chores kids aged 7 to 12 can really do',hook:'Slide 1: "chores kids 7 to 12 can really do."',cap:'chores kids 7 to 12 can really do.\n\nmake the bed, feed the pet, set the table, fold towels, water plants.\n\nsave this for the school holidays.',tags:T4,cta:'Ask people to save it for the school holidays.',save:true,shots:'One slide per group of chores, using sample Chore Quest cards.'},
+ {id:'n06',d:'2026-12-26',f:'Reel',theme:'Product tour',img:'07_print_or_tablet',title:'Print it or use a tablet, both work',hook:'On-screen text: "print it or type on it."',cap:'print it, or type on it.\nthe same calm planner on paper or on your tablet.\n\nwhich way do you plan?',tags:T1,cta:'Ask in the caption: paper or tablet?',save:false,shots:'Split screen: a hand writing on paper and a hand typing on the tablet (listing image 07).'},
+ {id:'n07',d:'2026-12-29',f:'Carousel',theme:'Goals',img:'05_home_and_goals',title:'2027 goals in 3 small steps',hook:'Slide 1: "big 2027 goals, tiny steps."',cap:'big 2027 goals, tiny steps.\n\n1. pick one goal for each area: money, home, me\n2. break each into 4 small steps\n3. put the first step on your calendar this week\n\nsave this before january 1.',tags:T3,cta:'Ask people to save it before January 1.',save:true,shots:'Text slides over the goals page (listing image 05).'},
+ {id:'n08',d:'2026-12-31',f:'Reel',theme:'Kids & family',img:'03_plan_pages',title:'Plan January in 10 minutes',hook:'On-screen text: "plan january in 10 minutes."',cap:'plan january in 10 minutes.\nbirthdays, school days, bills, one family page.\n\nOur Family Calendar 2027 is at the link in bio.',tags:T1,cta:'Ask people to share it with their partner so the family calendar is shared.',save:true,shots:'Timelapse of filling in January, ending with a full calendar and a cup of coffee.'},
+ {id:'n09',d:'2027-01-02',f:'Carousel',theme:'Goals',img:'',ic:'spark',title:'3 slow intentions for 2027',hook:'Slide 1: "3 slow intentions for 2027."',cap:'3 slow intentions for 2027.\n\nplan less, finish more.\nrest before you are tired.\nmake home feel calm, not perfect.\n\nsave this and read it again in march.',tags:T3,cta:'Ask people to save it and read it again in March.',save:true,shots:'One intention per slide over a soft morning desk photo.'},
+ {id:'n10',d:'2027-01-05',f:'Reel',theme:'Slow living',img:'',ic:'sun',title:'A slow morning routine with the planner',hook:'On-screen text: "my 10 minute slow morning."',cap:'my 10 minute slow morning.\ncoffee, open window, three things for today.\nnothing more.\n\nslow is still progress.',tags:T3,cta:'Ask people to share it with a friend whose mornings are always rushed.',save:true,shots:'Coffee brewing, an open window, a hand writing 3 things on the daily page.'},
+ {id:'n11',d:'2027-01-07',f:'Carousel',theme:'Calm home',img:'',ic:'home',title:'What goes in a home binder for working moms',hook:'Slide 1: "what goes in a home binder."',cap:'what goes in a home binder.\n\nfamily contacts, meal plans, cleaning routine, bills, school dates, a page just for you.\n\nsave this checklist.\n\nthe Calm Nest home binder is at the link in bio.',tags:T2,cta:'Ask people to save the checklist.',save:true,shots:'One section per slide using pages from Calm Nest.'},
+ {id:'n12',d:'2027-01-09',f:'Reel',theme:'Product tour',img:'08_what_you_get',title:'Everything for a calm home in 2027',hook:'On-screen text: "everything for a calm home in 2027."',cap:'everything for a calm home in 2027.\nplanner, home binder, cleaning chart, chore cards and family calendar, in one bundle.\n\nthe bundle is at the link in bio.',tags:T1,cta:'Ask people to tap the link in bio to see the bundle.',save:false,shots:'The five products appear one by one on a tablet, ending with all of them together.'},
+ {id:'n13',d:'2027-01-12',f:'Carousel',theme:'Slow living',img:'',ic:'msg',title:'Week 2 check-in: still on track?',hook:'Slide 1: "january week 2 check in."',cap:'january week 2 check in.\nmost plans fall apart now, and that is normal.\n\nwhat is one thing you kept doing? tell me below.',tags:T3,cta:'Ask people to comment one thing they kept doing.',save:false,shots:'Soft text slides, one showing the habit tracker page.'}];
+const GALLERY=[['01_main_photo','Cover'],['02_whats_included','22 pages'],['03_plan_pages','Plan'],['04_money_pages','Money'],['05_home_and_goals','Home & goals'],['06_tappable_tabs','Tappable tabs'],['07_print_or_tablet','Print or tablet'],['08_what_you_get','What you get']];
+const END='2027-01-12';
+const GOALS=[
+ {id:'g1',ic:'users',c:'sky',t:'Reach 100 followers',target:100,unit:'followers',auto:()=>PROFILE.followers,how:'Followers count on your Instagram profile. I read it each time the data is updated.',why:'At 100 followers Instagram starts showing when your followers are online, so the posting time can be tuned.'},
+ {id:'g2',ic:'calendar',c:'sage',t:'Post 3 times a week',target:13,unit:'posts',auto:()=>IDEAS.filter(i=>(state.ideas[i.id]||{}).s==='posted').length,how:'Posts marked Posted in the calendar tab.',why:'Steady posting is the strongest early signal for a new account.'},
+ {id:'g3',ic:'chart',c:'lilac',t:'Average post score of 60',target:60,unit:'points',auto:()=>Math.round(avg(POSTS.map(score))),how:'Average of all post scores in the performance tab.',why:'60 means posts reach past your followers and people interact.'},
+ {id:'g4',ic:'bookmark',c:'butter',t:'30 saves and shares',target:30,unit:'saves + shares',auto:()=>POSTS.reduce((a,p)=>a+p.saved+p.shares,0),how:'Sum of saves and shares from post insights. I read it each time the data is updated.',why:'Saves and shares tell Instagram a post is worth showing to more people.'},
+ {id:'g5',ic:'link',c:'peach',t:'50 link-in-bio taps',target:50,unit:'taps',manual:true,how:'Adds up the link taps in the Funnel tab. Or type a total here: Instagram, professional dashboard, external link taps.',why:'Taps show people want to see your products.'},
+ {id:'g6',ic:'bag',c:'blush',t:'First Etsy sale from Instagram',target:1,unit:'sale',manual:true,how:'Adds up the orders in the Funnel tab. Or type a total here from Etsy Shop Manager, stats, traffic sources, Instagram.',why:'The sale is what turns the account into income.'}];
+
+/* storage */
+const LS={get(k){try{return JSON.parse(localStorage.getItem('lumasnotes:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('lumasnotes:'+k,JSON.stringify(v))}catch(e){}}};
+const COLS=['checks','ideas','rivals','notes','goals','products','funnel','prefs'];
+let state={};COLS.forEach(c=>state[c]=LS.get(c)||{});
+let db=null;
+const save=(col,id,val)=>{
+  if(val===null)delete state[col][id];else state[col][id]=val;
+  LS.set(col,state[col]);
+  if(db){const ref=db.doc(col+'/'+id);(val===null?ref.delete():ref.set(val)).catch(()=>{$('saveNote').textContent='Could not save to the cloud. Saved on this device.'})}
+};
+
+/* helpers */
+function ring(el,val,max,color,label){
+  const r=42,c=2*Math.PI*r,pct=Math.max(0,Math.min(1,max?val/max:0));
+  el.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--track)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}"/></svg><b>${esc(label??Math.round(val))}</b>`;
+  const arc=el.querySelector('.arc');requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=c*(1-pct)}));
+}
+function countUp(root){
+  root.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count,suf=el.dataset.suf||'';if(RM||!isFinite(to)){el.textContent=to+suf;return}
+    const t0=performance.now(),dur=900;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString('en-GB')+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  });
+}
+const bars=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')));
+const fmtAvg=f=>avg(POSTS.filter(p=>p.f===f).map(score));
+const predict=i=>Math.min(100,Math.round((fmtAvg(i.f)||avg(POSTS.map(score)))+(i.save?8:0)));
+const thumb=(i,cls='ith')=>i.img?`<img src="img/${esc(i.img)}.jpg" alt="">`:`<span style="display:grid;place-items:center;width:100%;height:100%" class="c-${i.f==='Reel'?'peach':'lilac'}">${I(i.ic||'image')}</span>`;
+
+function renderTop(){
+  const sc=Math.round(avg(POSTS.map(score)));
+  const last=POSTS.map(p=>p.d).sort().pop(),gap=Math.max(0,dayDiff(last,todayStr()));
+  const reach=POSTS.reduce((a,p)=>a+p.reach,0);
+  $('tiles').innerHTML=[['users','sky',PROFILE.followers,'followers'],['grid','lilac',POSTS.length,'posts'],['eye','peach',reach,'total reach'],['clock','butter',gap,'days since last post']].map(t=>`<div class="tile"><span class="ic c-${t[1]}">${I(t[0])}</span><b data-count="${t[2]}">0</b><span>${esc(t[3])}</span></div>`).join('');
+  const next=IDEAS.find(i=>i.d>=todayStr());
+  $('heroSub').textContent=next?`Next post: ${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} at 08:00, "${next.title}".`:'This month\'s calendar is done.';
+  renderNpc();
+  countUp($('tiles'));
+}
+
+function renderToday(){
+  const t=todayStr(),done=new Set((state.checks[t]||{}).done||[]);
+  $('todayDate').textContent=fmt(t,{weekday:'long',day:'numeric',month:'long'});
+  $('checklist').innerHTML=CHECK.map(c=>`<label class="check${done.has(c.id)?' done':''}"><input type="checkbox" data-c="${c.id}"${done.has(c.id)?' checked':''} aria-label="${esc(c.t)}"><span class="ci c-${c.c}">${I(c.ic)}</span><span><span class="t">${esc(c.t)}</span><br><span class="small">${esc(c.s)}</span></span></label>`).join('');
+  ring($('chkRing'),done.size,CHECK.length,'var(--sageD)',done.size+'/'+CHECK.length);
+  let h='';for(let i=6;i>=0;i--){const d=addDays(t,-i),n=((state.checks[d]||{}).done||[]).length;h+=`<span><b class="${n>=CHECK.length?'full':n>0?'half':''}"></b>${fmt(d,{weekday:'short'})}</span>`}
+  $('dots').innerHTML=h;
+  const idea=IDEAS.find(i=>i.d>=t);
+  $('nextPost').innerHTML=idea?`<div class="thumb">${thumb(idea)}</div><div class="in"><div class="chips"><span class="chip hot">${I('clock')}${idea.d===t?'Today':fmt(idea.d,{weekday:'short',day:'numeric',month:'short'})}, 08:00</span><span class="chip">${I(idea.f==='Reel'?'video':'layers')}${esc(idea.f)}</span></div><h3>${esc(idea.title)}</h3><p class="small" style="margin-top:4px">${esc(idea.hook)}</p><p style="margin-top:8px"><a href="#calendar" data-go="${idea.id}">Open the caption</a></p></div>`:'<div class="in"><h3>This month\'s calendar is done</h3><p class="small">Ask me for next month\'s ideas.</p></div>';
+  renderNotes();
+}
+$('checklist').addEventListener('change',e=>{
+  const c=e.target.dataset.c;if(!c)return;const t=todayStr();
+  const done=new Set((state.checks[t]||{}).done||[]);const before=done.size;e.target.checked?done.add(c):done.delete(c);if(before<CHECK.length&&done.size===CHECK.length)confetti(e.target.closest('.check'));
+  save('checks',t,{done:[...done]});
+  e.target.closest('.check').classList.toggle('done',e.target.checked);
+  ring($('chkRing'),done.size,CHECK.length,'var(--sageD)',done.size+'/'+CHECK.length);
+  const n=done.size,last=$('dots').lastElementChild.firstElementChild;last.className=n>=CHECK.length?'full':n>0?'half':'';
+});
+
+function renderNotes(){
+  const mine=Object.entries(state.notes).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+  $('notes').innerHTML=PINNED.map(n=>`<div class="note c-${n.c}" style="--r:${n.r}deg"><b>${I(n.ic,'ico')}${esc(n.t)}</b><p>${esc(n.x)}</p></div>`).join('')+
+   mine.map(([id,n],k)=>`<div class="note c-${esc(COL[(k+2)%COL.length])}" style="--r:${k%2?1.2:-1.2}deg"><b>${I('pin')}My note</b><textarea data-note="${esc(id)}" aria-label="My note" placeholder="Write something">${esc(n.x)}</textarea><button class="x" data-del-note="${esc(id)}" aria-label="Delete note">${I('x')}</button></div>`).join('')+
+   `<button class="note add" id="addNote">${I('plus')} Add a note</button>`;
+}
+$('notes').addEventListener('click',e=>{
+  if(e.target.closest('#addNote')){const id='n'+Date.now();save('notes',id,{x:'',at:Date.now()});renderNotes();const ta=document.querySelector(`[data-note="${id}"]`);if(ta)ta.focus();return}
+  const d=e.target.closest('[data-del-note]');if(d){save('notes',d.dataset.delNote,null);renderNotes()}
+});
+let noteTimer;$('notes').addEventListener('input',e=>{const id=e.target.dataset.note;if(!id)return;clearTimeout(noteTimer);const v=e.target.value;noteTimer=setTimeout(()=>save('notes',id,{x:v,at:(state.notes[id]||{}).at||Date.now()}),500)});
+
+function brk(ps){return `<div class="brk">${ps.map(p=>`<span>${esc(p.k)}</span><div class="bar"><i data-w="${(p.v/p.w*100).toFixed(1)}"></i></div><em>${Math.round(p.v)}/${p.w}</em>`).join('')}</div>`}
+function renderPerf(){
+  $('method').innerHTML=W.map(m=>`<div class="mt glass"><span class="ic c-${m.c}">${I(m.ic)}</span><b>${m.w}<small> pts</small></b><h3 style="margin:4px 0">${esc(m.k)}</h3><p class="small">${esc(m.t)}</p></div>`).join('');
+  $('posts').innerHTML=[...POSTS].sort((a,b)=>score(b)-score(a)).map((p,k)=>{const s=score(p);return `<div class="glass post anim" style="--i:${k+1};margin-bottom:16px"><div class="ringw" data-ring="${s}"></div><div><div class="chips"><span class="chip">${I(p.f==='Reel'?'video':'layers')}${esc(p.f)}</span><span class="chip">${I('calendar')}${esc(fmt(p.d,{day:'numeric',month:'short',year:'numeric'}))}</span><span class="chip">${esc(p.theme)}</span>${p.reach<100?`<span class="chip hot">${I('spark')}Too little data yet</span>`:''}</div><h3>${esc(p.title)}</h3><p class="small">${esc(grade(s))}</p><div class="metrics">${[['eye',p.reach,'reach'],['video',p.views,'views'],['heart',p.likes,'likes'],['msg',p.comments,'comments'],['bookmark',p.saved,'saves'],['share',p.shares,'shares']].map(m=>`<div class="metric">${I(m[0])}<b data-count="${m[1]}">0</b><span>${m[2]}</span></div>`).join('')}</div>${brk(parts(p))}${/^https:\/\//.test(p.url)?`<p class="small" style="margin-top:10px"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open on Instagram</a></p>`:''}</div></div>`}).join('');
+  $('posts').querySelectorAll('[data-ring]').forEach(el=>{const s=+el.dataset.ring;ring(el,s,100,gcol(s))});
+  countUp($('posts'));bars($('posts'));
+}
+
+function renderSimilar(){
+  $('suggest').innerHTML=SUGGEST.map(s=>`<a class="glass sg" href="https://www.instagram.com/${esc(s[0])}/" target="_blank" rel="noopener"><span class="av c-${s[2]}">${esc(s[0][0].toUpperCase())}</span><span>@${esc(s[0])}<span>${esc(s[1])}</span></span></a>`).join('');
+  $('rivalMethod').innerHTML=RW.map(m=>`<div class="mt glass"><span class="ic c-${m.c}">${I(m.ic)}</span><b>${m.w}<small> pts</small></b><h3 style="margin:4px 0">${esc(m.k)}</h3><p class="small">${esc(m.t)}</p></div>`).join('');
+  const me={h:'lumasnotes',f:PROFILE.followers,l:avg(POSTS.map(p=>p.likes)),c:avg(POSTS.map(p=>p.comments)),p:POSTS.filter(p=>p.d>=addDays(todayStr(),-30)).length,me:true};
+  const list=[me,...Object.entries(state.rivals).map(([id,r])=>({...r,id}))].sort((a,b)=>rscore(b)-rscore(a));
+  $('rivals').innerHTML=list.map((r,k)=>{const s=rscore(r),er=((r.l+r.c)/Math.max(1,r.f)*100).toFixed(1);return `<div class="glass rival anim${r.me?' me':''}" style="--i:${k+3}"><div class="ringw" data-ring="${s}"></div><div><h3>@${esc(r.h)}${r.me?' <span class="small">(you)</span>':''}</h3><div class="chips"><span class="chip">${I('users')}${esc(Number(r.f).toLocaleString('en-GB'))} followers</span><span class="chip">${I('heart')}${esc(er)}% engagement</span><span class="chip">${I('calendar')}${esc(r.p)} posts / 30 days</span></div>${brk(rparts(r))}</div>${r.me?'':`<button class="soft mini" data-del="${esc(r.id)}" aria-label="Remove @${esc(r.h)}">${I('x')}</button>`}</div>`}).join('')+(list.length<2?'<p class="empty glass" style="border-radius:24px">No similar accounts yet. Add 3 to 5 above to compare.</p>':'');
+  $('rivals').querySelectorAll('[data-ring]').forEach(el=>{const s=+el.dataset.ring;ring(el,s,100,gcol(s))});
+  bars($('rivals'));
+}
+$('rivalForm').addEventListener('submit',e=>{
+  e.preventDefault();const h=$('rH').value.trim().replace(/^@/,'');if(!h)return;
+  const r={h,f:+$('rF').value,l:+$('rL').value,c:+$('rC').value,p:+$('rP').value};if(!(r.f>0))return;
+  save('rivals','r'+Date.now(),r);e.target.reset();renderSimilar();
+});
+$('rivals').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){save('rivals',b.dataset.del,null);renderSimilar()}});
+
+function renderIdeas(){
+  const th={};IDEAS.forEach(i=>th[i.theme]=(th[i.theme]||0)+1);
+  $('bubbles').innerHTML=Object.entries(th).sort((a,b)=>b[1]-a[1]).map(([k,n],j)=>`<div class="bub c-${COL[j%COL.length]}" style="--i:${j};width:${70+n*18}px;height:${70+n*18}px">${esc(k)}<small>${n} post${n>1?'s':''}</small></div>`).join('');
+  const nc=IDEAS.filter(i=>i.f==='Carousel').length,nr=IDEAS.length-nc;
+  $('mix').innerHTML=`<div class="c-lilac" style="flex:${nc}">${nc} carousels</div><div class="c-peach" style="flex:${nr}">${nr} reels</div>`;
+  $('predTiles').innerHTML=['Reel','Carousel'].map(f=>{const list=IDEAS.filter(i=>i.f===f),a=Math.round(avg(list.map(predict)));return `<div class="mt glass"><span class="ic c-${f==='Reel'?'peach':'lilac'}">${I(f==='Reel'?'video':'layers')}</span><b>${a}<small> avg estimate</small></b><p class="small">${esc(f)}s${fmtAvg(f)?'':', no post of this format yet, so it uses your overall average'}</p></div>`}).join('');
+  const L=[
+   ['eye','sky','First post','Your Meet Rapi reel reached 3 accounts. Normal for a 1-day-old account: Instagram doesn\'t know yet who to show it to.'],
+   ['msg','peach','Reply early','There is 1 comment on it. Early replies help a post keep showing.'],
+   ['layers','lilac','Mix formats','Reels reach new people fastest, carousels get saved most. The calendar alternates them.'],
+   ['bookmark','butter','Be useful','Planner accounts grow on helpful posts, not ads. 10 of 13 ideas ask people to save or share.'],
+   ['calendar','sage','Timing','Late December to early January is planner season. Posting 3 times a week now counts more than any other month.']];
+  $('lessons').innerHTML=L.map((n,k)=>`<div class="note c-${n[1]}" style="--r:${[-1.6,1.2,-.8,1.8,-1.2][k]}deg"><b>${I(n[0])}${esc(n[2])}</b><p>${esc(n[3])}</p></div>`).join('');
+  $('gallery').innerHTML=GALLERY.map(g=>`<figure class="glass"><img src="img/${g[0]}.jpg" alt="${esc(g[1])} listing image" loading="lazy"><figcaption class="glass">${esc(g[1])}</figcaption></figure>`).join('');
+}
+const galStep=d=>{const g=$('gallery');g.scrollBy({left:d*(g.firstElementChild?.offsetWidth+12||260),behavior:RM?'auto':'smooth'})};
+$('galPrev').onclick=()=>galStep(-1);$('galNext').onclick=()=>galStep(1);
+$('gallery').tabIndex=0;$('gallery').addEventListener('keydown',e=>{if(e.key==='ArrowRight')galStep(1);if(e.key==='ArrowLeft')galStep(-1)});
+
+function stOf(id){return (state.ideas[id]||{}).s||'todo'}
+const stLabel={todo:'Not ready',siap:'Ready',ready:'Ready',posted:'Posted'};
+function renderCalendar(){
+  const t=todayStr(),byDay={};IDEAS.forEach(i=>byDay[i.d]=i);
+  const month=(y,m)=>{const first=new Date(y,m,1,12),days=new Date(y,m+1,0).getDate(),pad=(first.getDay()+6)%7;let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="dn">${d}</span>`).join('');for(let k=0;k<pad;k++)h+='<span></span>';for(let d=1;d<=days;d++){const s=ymd(new Date(y,m,d,12)),i=byDay[s];h+=i?`<span class="d post c-${i.f==='Reel'?'peach':'lilac'}${s===t?' today':''}${stOf(i.id)==='posted'?' done':''}" data-go="${i.id}" role="button" tabindex="0" aria-label="${esc(fmt(s))}: ${esc(i.title)}">${d}</span>`:`<span class="d${s===t?' today':''}">${d}</span>`}return `<div class="month"><h3>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3><div class="mgrid">${h}</div></div>`};
+  $('months').innerHTML=month(2026,11)+month(2027,0);
+  $('calendar').innerHTML=IDEAS.map((i,k)=>{const st=stOf(i.id);return `<details class="glass idea anim" style="--i:${Math.min(k,8)}" id="idea-${i.id}"><summary><div class="ith">${thumb(i)}<span class="dt">${esc(fmt(i.d,{day:'numeric',month:'short'}))}</span></div><div><h3>${esc(i.title)}</h3><div class="chips"><span class="chip">${I(i.f==='Reel'?'video':'layers')}${esc(i.f)}</span><span class="chip">${I('clock')}${esc(fmt(i.d,{weekday:'short'}))} 08:00</span><span class="pill ${st==='posted'?'done':st==='todo'?'no':'yes'}">${stLabel[st]||'Not ready'}</span></div></div><div class="pred">${predict(i)}<small>estimate</small></div></summary><div class="ibody"><h4>${I('spark')}Hook</h4><p>${esc(i.hook)}</p><h4>${I('note')}Caption</h4><div class="capt" id="cap-${i.id}">${esc(i.cap+'\n\n'+i.tags)}</div><h4>${I('target')}Call to action</h4><p>${esc(i.cta)}</p><h4>${I('video')}Shot list</h4><p>${esc(i.shots)}</p><div class="row"><button class="soft mini" data-copy="${i.id}">${I('copy')}Copy caption</button><label class="f" style="flex-direction:row;align-items:center;gap:8px">Status<select data-st="${i.id}"><option value="todo"${st==='todo'?' selected':''}>Not ready</option><option value="ready"${st==='ready'||st==='siap'?' selected':''}>Ready</option><option value="posted"${st==='posted'?' selected':''}>Posted</option></select></label><span class="small" id="cp-${i.id}"></span></div></div></details>`}).join('');
+  const posted=IDEAS.filter(i=>stOf(i.id)==='posted').length;
+  const cb=$('calBar');cb.dataset.w=(posted/IDEAS.length*100).toFixed(1);bars(cb.parentElement.parentElement);
+  $('calCount').textContent=posted+' of '+IDEAS.length+' posts done';
+  const wk=IDEAS.filter(i=>i.d>=t&&i.d<=addDays(t,7));
+  $('ready').innerHTML=wk.length?wk.map(i=>{const st=stOf(i.id);return `<div class="ready"><div class="ith" style="width:48px;height:48px;border-radius:14px">${thumb(i)}</div><div><b>${esc(i.title)}</b><p class="small">${esc(fmt(i.d,{weekday:'long',day:'numeric',month:'short'}))}, 08:00</p></div><span class="pill ${st==='posted'?'done':st==='todo'?'no':'yes'}">${stLabel[st]||'Not ready'}</span></div>`}).join(''):'<p class="small">No posts in the next 7 days.</p>';
+}
+const goIdea=id=>{location.hash='calendar';setTimeout(()=>{const d=$('idea-'+id);if(d){d.open=true;d.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}},60)};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();goIdea(g.dataset.go)}});
+$('months').addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goIdea(g.dataset.go)}});
+$('calendar').addEventListener('change',e=>{const id=e.target.dataset.st;if(!id)return;if(e.target.value==='posted'&&stOf(id)!=='posted')confetti(e.target);save('ideas',id,{s:e.target.value});renderNpc();const open=true;renderCalendar();renderGoals();const d=$('idea-'+id);if(d){d.open=open;d.querySelector('select').focus()}});
+$('calendar').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const id=b.dataset.copy;navigator.clipboard.writeText($('cap-'+id).textContent).then(()=>{$('cp-'+id).textContent='Copied'}).catch(()=>{$('cp-'+id).textContent='Could not copy automatically. Select the caption and copy it.'})});
+
+function renderGoals(){
+  const t=todayStr(),left=Math.max(0,dayDiff(t,END));
+  const vals=GOALS.map(g=>g.id==='g5'&&!(state.goals.g5&&state.goals.g5.v)?funnelTotal('taps'):g.id==='g6'&&!(state.goals.g6&&state.goals.g6.v)?funnelTotal('orders'):g.manual?+((state.goals[g.id]||{}).v||0):g.auto());
+  const done=GOALS.filter((g,k)=>vals[k]>=g.target).length,avgPct=Math.round(avg(GOALS.map((g,k)=>Math.min(1,vals[k]/g.target)))*100);
+  $('goalSum').innerHTML=[['target','butter',done+' / '+GOALS.length,'goals reached'],['trend','sage',avgPct+'%','average progress'],['clock','sky',left,'days left']].map(x=>`<div class="mt glass"><span class="ic c-${x[1]}">${I(x[0])}</span><b>${esc(x[2])}</b><p class="small">${esc(x[3])}</p></div>`).join('');
+  $('goals').innerHTML=GOALS.map((g,k)=>`<div class="glass goal anim" style="--i:${k+1}"><div class="gt"><div class="ringw" data-g="${k}"></div><div><span class="chip"><span class="ic c-${g.c}" style="width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#1d2320">${I(g.ic,'ico')}</span>${g.manual?'You update':'Auto'}</span><h3 style="margin-top:6px">${esc(g.t)}</h3><p class="small">${esc(vals[k])} of ${esc(g.target)} ${esc(g.unit)}</p></div></div><div class="measure">${I('eye')}<span><b>How to measure:</b> ${esc(g.how)}</span></div><p class="small">${esc(g.why)}</p>${g.manual?`<label class="f">Current number<input type="number" min="0" data-goal="${g.id}" value="${esc(vals[k])}"></label>`:''}<div class="foot"><span>${I('calendar')} By 12 January 2027</span><span>${left} days left</span></div></div>`).join('');
+  $('goals').querySelectorAll('[data-g]').forEach(el=>{const k=+el.dataset.g,g=GOALS[k],p=Math.min(100,Math.round(vals[k]/g.target*100));ring(el,p,100,`var(--${g.c==='blush'?'sageD':'sageD'})`,p+'%')});
+}
+$('goals').addEventListener('change',e=>{const id=e.target.dataset.goal;if(!id)return;save('goals',id,{v:Math.max(0,+e.target.value||0)});renderGoals()});
+
+/* live Instagram profile */
+let mcp=null,assets=null;
+const SRV='Composio MCP',TOOL='COMPOSIO_MULTI_EXECUTE_TOOL';
+const LIVE_INPUT={tools:[
+ {tool_slug:'INSTAGRAM_GET_USER_INFO',account:'lumasnotes',arguments:{ig_user_id:'me',fields:'id,username,name,account_type,followers_count,follows_count,media_count,biography,website'}},
+ {tool_slug:'INSTAGRAM_GET_IG_USER_MEDIA',account:'lumasnotes',arguments:{ig_user_id:'me',fields:'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count',limit:12}}],
+ sync_response_to_workbench:false,thought:'Read the Instagram profile for the Luma\'s Notes Studio page.'};
+let LIVE=LS.get('live')||{profile:{username:'lumasnotes',name:'luma · planners & slow living',biography:'a quiet life in bali, one page at a time.\nno face, just the real days.\nplanners i make & use myself ↓',website:'https://lynk.id/thepsychesoul',followers_count:2,follows_count:2,media_count:1},media:[{id:'18117382967123906',caption:'The electric bill is on a sticky note. The meal plan is in your phone. The 2027 goals are… somewhere. Meet Rapi.',media_product_type:'REELS',media_type:'VIDEO',permalink:'https://www.instagram.com/reel/Dg2P5lCigbC/',timestamp:'2026-12-12T11:58:17+0000',like_count:2,comments_count:1}],at:0};
+function liveStatus(kind,label,note){
+  const el=$('liveState');if(!el)return;el.className='live'+(kind==='on'?' on':kind==='warn'?' warn':'');el.lastElementChild.textContent=label;
+  if(note!==undefined)$('liveNote').textContent=note;
+}
+function parseLive(payload){
+  let o=payload;if(typeof o==='string'){try{o=JSON.parse(o)}catch(e){return null}}
+  const res=o&&(o.data&&o.data.results||o.results);if(!Array.isArray(res))return null;
+  const out={};
+  res.forEach(r=>{const d=r&&r.response&&r.response.data;if(!d||(r.response.successful===false))return;
+    if(r.tool_slug==='INSTAGRAM_GET_USER_INFO')out.profile=d;
+    if(r.tool_slug==='INSTAGRAM_GET_IG_USER_MEDIA'&&Array.isArray(d.data))out.media=d.data;});
+  return out.profile?out:null;
+}
+const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
+let liveBusy=false,liveOk=false;
+function applyLive(){
+  const p=LIVE.profile||{};
+  if(isFinite(+p.followers_count))PROFILE.followers=+p.followers_count;
+  if(isFinite(+p.media_count))PROFILE.media=+p.media_count;
+  (LIVE.media||[]).forEach(m=>{const q=POSTS.find(x=>x.id===m.id);if(q){if(isFinite(+m.like_count))q.likes=+m.like_count;if(isFinite(+m.comments_count))q.comments=+m.comments_count}});
+}
+async function liveFetch(fromClick){
+  if(!mcp||liveBusy)return;liveBusy=true;liveStatus(liveOk?'on':'','Refreshing');
+  try{
+    const r=await mcp.callTool(SRV,TOOL,LIVE_INPUT,{cache:false});
+    let data=parseLive(r&&r.payload);
+    if(!data&&r&&Array.isArray(r.content)){for(const b of r.content){if(b&&b.type==='text'){data=parseLive(b.text);if(data)break}}}
+    if(!data){liveStatus('warn','Couldn\'t read the profile','Instagram didn\'t send the profile this time. Tap Refresh to try again.');return}
+    LIVE={profile:data.profile,media:data.media||LIVE.media||[],at:Date.now()};LS.set('live',LIVE);liveOk=true;
+    applyLive();renderProfile();renderTop();
+    liveStatus('on','Live · updated just now','');
+  }catch(e){
+    const c=e&&e.code;
+    const msg={needs_reauth:'Composio needs to be reconnected in claude.ai Settings, Connectors.',server_not_connected:'Composio isn\'t connected for this page. Check claude.ai Settings, Connectors.',selection_required:'Choose which Composio connection to use in the prompt claude.ai shows.',approval_required:'The live view needs your OK. Tap Refresh and allow it when asked.',not_in_manifest:'The live view was turned off for this page. Tap Refresh to allow it again.',blocked_by_policy:'This connection isn\'t available to pages right now.',tool_error:'Composio answered with an error: '+String(e&&e.message||'').slice(0,160),server_unavailable:'Composio didn\'t answer just now. The last copy stays on screen.',held_export:String(e&&e.message||'Live data can\'t run on this page here.')}[c];
+    if(['needs_reauth','server_not_connected','blocked_by_policy','not_granted','capability_disabled','capability_removed'].includes(c))liveOk=false;
+    liveStatus(liveOk?'warn':'off',liveOk?'Couldn\'t refresh':'Not live',msg||('Couldn\'t refresh ('+String(c||'error')+'). Showing the last copy.'));
+    if(c==='server_unavailable'&&e.retryable&&!fromClick)setTimeout(()=>{liveBusy=false;liveFetch(true)},(e.retryAfterMs||4000)+Math.random()*2000);
+  }finally{liveBusy=false;if(LIVE.at&&$('liveState').classList.contains('on'))$('liveState').lastElementChild.textContent='Live · updated '+ago(LIVE.at)}
+}
+setInterval(()=>{if(document.visibilityState==='visible'&&mcp&&liveOk)liveFetch(false);else if(LIVE.at&&liveOk)$('liveState').lastElementChild.textContent='Live · updated '+ago(LIVE.at)},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mcp&&liveOk&&Date.now()-LIVE.at>60000)liveFetch(false)});
+$('liveBtn').onclick=()=>liveFetch(true);
+applyLive();
+function renderProfile(){
+  const p=LIVE.profile||{};
+  $('igUser').textContent='@'+(p.username||'lumasnotes');$('igName').textContent=p.name||'';
+  $('igInit').textContent=String(p.name||p.username||'L').trim().charAt(0).toUpperCase()||'L';
+  [['igPosts',p.media_count],['igFollowers',p.followers_count],['igFollowing',p.follows_count]].forEach(([id,v])=>{const el=$(id);el.dataset.count=+v||0;});
+  countUp($('v-profile'));
+  $('igBio').textContent=p.biography||'';
+  const w=String(p.website||'');$('igLink').innerHTML=/^https:\/\//.test(w)?`<a href="${esc(w)}" target="_blank" rel="noopener">${I('link')} ${esc(w.replace(/^https:\/\//,''))}</a>`:'';
+  const media=(LIVE.media||[]).slice(0,9),cols=['sage','lilac','peach','butter','sky','blush'];
+  let g=media.map((m,k)=>{const reel=m.media_product_type==='REELS',car=m.media_type==='CAROUSEL_ALBUM';const link=/^https:\/\//.test(m.permalink||'')?m.permalink:'';return `<a class="igt c-${cols[k%6]}" ${link?`href="${esc(link)}" target="_blank" rel="noopener"`:''} aria-label="Post from ${esc(String(m.timestamp||'').slice(0,10))}"><span class="kind">${I(reel?'video':car?'layers':'image')}</span><p>${esc(String(m.caption||'').split('\n')[0])}</p><span class="ov"><span>${I('heart')}${esc(m.like_count??0)}</span><span>${I('msg')}${esc(m.comments_count??0)}</span></span></a>`}).join('');
+  for(let k=media.length;k<Math.max(3,Math.ceil(media.length/3)*3);k++)g+=`<div class="igt empty">${k===media.length?I('plus'):''}</div>`;
+  $('igGrid').innerHTML=g;
+  const bio=String(p.biography||''),fol=+p.follows_count||0,n=+p.media_count||0;
+  const checks=[
+   [/planner|printable|template/i.test(bio+' '+(p.name||'')),'Your name or bio says what you sell (planners).','Say what you sell in the name or bio.'],
+   [/↓|link|shop|etsy/i.test(bio),'Your bio points people to the link.','Add a line that points to the link.'],
+   [!!w,'There is a link in your bio.','Add a link to your shop in the bio.'],
+   [/etsy\.com/i.test(w),'The bio link goes straight to Etsy.','The bio link goes to '+(w?w.replace(/^https:\/\//,''):'no page')+', not Etsy. Check that Rapi and the other planners show at the top of that page.'],
+   [n>=9,'At least 9 posts, so the profile grid looks full.',`${n} of 9 posts so far. A full first row of 3 helps visitors trust the account.`],
+   [false,'','Pin 3 posts: one that shows Rapi, one helpful tip, one about you.']];
+  $('profileCheck').innerHTML=checks.map(c=>`<div class="measure" style="margin-bottom:8px">${I(c[0]?'check':'spark')}<span>${esc(c[0]?c[1]:c[2])}</span></div>`).join('');
+}
+
+/* products */
+const PTYPES=['Planner','Printable','Template','Cards','Calendar','Bundle','Ebook','Other'];
+const PSTAT=[['idea','Idea'],['making','Making'],['ready','Ready'],['listed','Listed']];
+const SHOP=[
+ {id:'s_rapi',name:'Rapi Planner',type:'Planner',price:5,img:'01_main_photo',desc:'22 pages for money, home and goals'},
+ {id:'s_calm',name:'Calm Nest Home Binder',type:'Planner',price:8,ic:'home',c:'sage',desc:'About 37 pages to run the home'},
+ {id:'s_fresh',name:'Fresh Home Cleaning Chart',type:'Printable',price:4,ic:'spark',c:'sky',desc:'12 pages of cleaning routines'},
+ {id:'s_chore',name:'Chore Quest',type:'Cards',price:6,ic:'grid',c:'butter',desc:'45 picture chore cards for kids 7 to 12'},
+ {id:'s_cal',name:'Our Family Calendar 2027',type:'Calendar',price:4,ic:'calendar',c:'lilac',desc:'About 19 pages for the family year'},
+ {id:'s_bundle',name:'Calm Home Bundle',type:'Bundle',price:16,img:'08_what_you_get',desc:'All 5 products together'}];
+const LAUNCH=[['f','Product file finished'],['m','Cover and mockups made'],['t','Listing text and price written'],['e','Listed on Etsy'],['b','Added to the link in bio'],['p','Launch post in the calendar'],['s','3 stories on launch day'],['pin','Pinned on Pinterest']];
+const prodOf=id=>{const base=SHOP.find(x=>x.id===id)||{};return {...base,...(state.products[id]||{})}};
+const money=v=>isFinite(+v)&&v!==''&&v!=null?'$'+(+v).toFixed(+v%1?2:0):'No price';
+function folderHTML(p,isNew){
+  const st=p.status||(isNew?'idea':'ready'),done=Object.values(p.launch||{}).filter(Boolean).length;
+  const cover=p.cover&&p.cover.id?`<img src="/_blob/${esc(p.cover.id)}" alt="">`:p.img?`<img src="img/${esc(p.img)}.jpg" alt="">`:I(p.ic||'folder');
+  return `<button class="folder glass" data-open="${esc(p.id)}"><span class="cv c-${esc(p.c||(isNew?'peach':'lilac'))}"><span class="tab"></span>${cover}</span><span class="in"><b>${esc(p.name||'Untitled product')}</b><span class="meta"><span>${esc(money(p.price))} · ${esc(p.type||'Product')}</span><span class="pst ${esc(st)}">${esc((PSTAT.find(x=>x[0]===st)||PSTAT[0])[1])}</span></span><span class="bar" style="margin-top:10px"><i data-w="${(done/LAUNCH.length*100).toFixed(0)}"></i></span><span class="small" style="display:block;margin-top:4px">${done}/${LAUNCH.length} launch steps${(p.files||[]).length?' · '+p.files.length+' file'+(p.files.length>1?'s':''):''}</span></span></button>`;
+}
+function renderProducts(){
+  if(!$('newFolders'))return;
+  const mine=Object.entries(state.products).filter(([id,p])=>p&&p.custom).map(([id,p])=>({...p,id})).sort((a,b)=>(b.at||0)-(a.at||0));
+  $('newFolders').innerHTML=`<button class="folder newf" id="newProd">${I('plus')}<span>New product folder</span></button>`+mine.map(p=>folderHTML(p,true)).join('');
+  $('shopFolders').innerHTML=SHOP.map(s=>folderHTML(prodOf(s.id),false)).join('');
+  bars($('v-products'));
+  $('assetNote').textContent=assets?'Files you add are stored with this page in your Claude account. Only you can open them.':'File uploads aren\'t available in this view. You can still keep names, prices, links and the launch checklist here.';
+}
+let curProd=null;
+function saveProd(id,patch){const cur=state.products[id]||{};save('products',id,{...cur,...patch})}
+function openProd(id){
+  curProd=id;const p=prodOf(id),isNew=!!p.custom,st=p.status||(isNew?'idea':'ready');
+  const cover=p.cover&&p.cover.id?`<img src="/_blob/${esc(p.cover.id)}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:18px">`:p.img?`<img src="img/${esc(p.img)}.jpg" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:18px">`:'';
+  $('pdBody').innerHTML=`<div class="row" style="margin:0 0 12px;justify-content:space-between"><h2 id="pdTitle">${esc(p.name||'New product')}</h2><button class="soft mini" id="pdClose" aria-label="Close">${I('x')}</button></div>
+  ${cover}
+  ${isNew?`<div class="pdgrid"><label class="f">Name<input type="text" data-f="name" value="${esc(p.name||'')}" placeholder="e.g. Meal Planner 2027"></label><label class="f">Type<select data-f="type">${PTYPES.map(t=>`<option${t===(p.type||'Planner')?' selected':''}>${t}</option>`).join('')}</select></label><label class="f">Price (USD)<input type="number" min="0" step="0.5" data-f="price" value="${esc(p.price??'')}"></label><label class="f">Launch date<input type="text" data-f="launch_date" value="${esc(p.launch_date||'')}" placeholder="e.g. 2027-01-20"></label></div>`:`<p class="small" style="margin-top:10px">${esc(p.desc||'')} · ${esc(money(p.price))}</p>`}
+  <div class="pdgrid"><label class="f">Status<select data-f="status">${PSTAT.map(x=>`<option value="${x[0]}"${x[0]===st?' selected':''}>${x[1]}</option>`).join('')}</select></label><label class="f">Shop link<input type="text" data-f="link" value="${esc(p.link||'')}" placeholder="https://www.etsy.com/listing/..."></label></div>
+  ${/^https:\/\//.test(p.link||'')?`<p style="margin-top:8px"><a href="${esc(p.link)}" target="_blank" rel="noopener">${I('link')} Open the shop page</a></p>`:''}
+  <h4 style="margin:16px 0 6px;font-size:13px;color:var(--soft);font-weight:500">Notes</h4><textarea class="ta" data-f="notes" placeholder="Who it's for, what's inside, ideas for posts">${esc(p.notes||'')}</textarea>
+  <h4 style="margin:16px 0 6px;font-size:13px;color:var(--soft);font-weight:500">Files</h4>
+  ${assets?`<div class="row" style="margin:0 0 8px"><div class="drop" id="dropFiles" role="button" tabindex="0" style="flex:1">${I('upload')} Add product files (PDF, images, video, CSV)</div>${isNew?`<button class="soft" id="coverBtn">${I('image')}Set cover</button>`:''}</div>`:'<p class="small">File uploads aren\'t available in this view.</p>'}
+  <p class="small" id="upNote" aria-live="polite"></p>
+  <div class="files">${(p.files||[]).map((f,k)=>`<div class="file">${I('file')}<a href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">${esc(f.name)}</a><span class="small">${esc(Math.max(1,Math.round((f.size||0)/1024)))} KB</span>${assets?`<button class="soft mini" data-delfile="${k}" aria-label="Remove ${esc(f.name)}">${I('trash')}</button>`:''}</div>`).join('')||'<p class="small">No files yet.</p>'}</div>
+  <h4 style="margin:16px 0 6px;font-size:13px;color:var(--soft);font-weight:500">Launch checklist</h4>
+  <div class="lchk">${LAUNCH.map(l=>`<label class="check${(p.launch||{})[l[0]]?' done':''}"><input type="checkbox" data-l="${l[0]}"${(p.launch||{})[l[0]]?' checked':''}><span class="t">${esc(l[1])}</span></label>`).join('')}</div>
+  ${isNew?`<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="soft" id="pdDel" style="color:var(--warn)">${I('trash')}Delete folder</button></div>`:''}`;
+  if(!$('pd').open)$('pd').showModal();
+}
+$('v-products').addEventListener('click',e=>{
+  if(e.target.closest('#newProd')){const id='np'+Date.now();save('products',id,{custom:true,name:'',type:'Planner',status:'idea',at:Date.now()});openProd(id);setTimeout(()=>{const n=$('pdBody').querySelector('[data-f=name]');if(n)n.focus()},50);return}
+  const o=e.target.closest('[data-open]');if(o)openProd(o.dataset.open);
+});
+let pdTimer;
+$('pdBody').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!curProd)return;const id=curProd;let v=e.target.value;if(f==='price')v=v===''?'':Math.max(0,+v);clearTimeout(pdTimer);pdTimer=setTimeout(()=>{saveProd(id,{[f]:v});if(f==='name')$('pdTitle').textContent=v||'New product'},400)});
+$('pdBody').addEventListener('change',e=>{
+  if(!curProd)return;const id=curProd;
+  if(e.target.dataset.f==='status'||e.target.dataset.f==='type'){saveProd(id,{[e.target.dataset.f]:e.target.value})}
+  const l=e.target.dataset.l;if(l){const launch={...(prodOf(id).launch||{})};launch[l]=e.target.checked;saveProd(id,{launch});e.target.closest('.check').classList.toggle('done',e.target.checked)}
+  if(e.target.dataset.f==='link'){clearTimeout(pdTimer);saveProd(id,{link:e.target.value.trim()});openProd(id)}
+});
+let delArm=0;
+$('pdBody').addEventListener('click',async e=>{
+  if(e.target.closest('#pdClose')){$('pd').close();return}
+  if(e.target.closest('#dropFiles')){$('fileIn').click();return}
+  if(e.target.closest('#coverBtn')){$('coverIn').click();return}
+  const df=e.target.closest('[data-delfile]');
+  if(df&&curProd){const id=curProd,files=[...(prodOf(id).files||[])],f=files[+df.dataset.delfile];if(!f)return;
+    if(df.dataset.armed!=='1'){df.dataset.armed='1';df.innerHTML='Remove?';setTimeout(()=>{if(df.isConnected){df.dataset.armed='';df.innerHTML=I('trash')}},4000);return}
+    try{await assets.delete(f.id)}catch(err){}
+    files.splice(+df.dataset.delfile,1);saveProd(id,{files});openProd(id);return}
+  if(e.target.closest('#pdDel')&&curProd){const b=e.target.closest('#pdDel');if(Date.now()-delArm>4000){delArm=Date.now();b.innerHTML=I('trash')+'Tap again to delete';return}
+    const p=prodOf(curProd);if(assets){for(const f of (p.files||[])){try{await assets.delete(f.id)}catch(err){}}if(p.cover&&p.cover.id){try{await assets.delete(p.cover.id)}catch(err){}}}
+    save('products',curProd,null);$('pd').close();return}
+});
+$('pdBody').addEventListener('keydown',e=>{if(e.target.id==='dropFiles'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('fileIn').click()}});
+['dragover','dragleave','drop'].forEach(t=>$('pdBody').addEventListener(t,e=>{const d=e.target.closest&&e.target.closest('#dropFiles');if(!d)return;e.preventDefault();d.classList.toggle('over',t==='dragover');if(t==='drop'&&e.dataTransfer.files.length)uploadFiles([...e.dataTransfer.files])}));
+$('fileIn').addEventListener('change',e=>{uploadFiles([...e.target.files]);e.target.value=''});
+$('coverIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!assets||!curProd)return;const id=curProd;$('upNote').textContent='Uploading the cover…';
+  try{const r=await assets.upload(f);const old=prodOf(id).cover;saveProd(id,{cover:{id:r.id}});if(old&&old.id){try{await assets.delete(old.id)}catch(err){}}openProd(id);renderProducts()}catch(err){$('upNote').textContent=String(err&&err.message||'The cover could not be uploaded.')}});
+async function uploadFiles(list){
+  if(!assets||!curProd||!list.length)return;const id=curProd;let files=[...(prodOf(id).files||[])],fails=[];
+  for(const [k,f] of list.entries()){$('upNote').textContent=`Uploading ${k+1} of ${list.length}: ${f.name}`;
+    try{const r=await assets.upload(f);files.push({id:r.id,name:f.name,size:r.sizeBytes||f.size,type:r.contentType||f.type});saveProd(id,{files})}catch(err){fails.push(f.name+': '+String(err&&err.message||'not uploaded'))}}
+  if(curProd===id)openProd(id);$('upNote').textContent=fails.length?fails.join(' · '):'Uploaded.';renderProducts();
+}
+$('pd').addEventListener('close',()=>{curProd=null;renderProducts();renderTop()});
+
+/* sales funnel */
+const weekStart=s=>{const d=D(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)};
+let fWeek=weekStart(todayStr());
+const FSTEPS=[
+ {k:'reach',t:'Accounts reached',ic:'eye',c:'sky',how:'Instagram: professional dashboard, accounts reached, last 7 days. Filled from your posts if left empty.'},
+ {k:'visits',t:'Profile visits',ic:'users',c:'lilac',how:'Instagram: professional dashboard, profile activity, profile visits.'},
+ {k:'taps',t:'Link-in-bio taps',ic:'link',c:'peach',how:'Instagram: profile activity, external link taps.'},
+ {k:'etsy',t:'Etsy visits from Instagram',ic:'bag',c:'butter',how:'Etsy Shop Manager: Stats, traffic sources, Instagram.'},
+ {k:'orders',t:'Orders',ic:'check',c:'sage',how:'Etsy Shop Manager: Stats, orders from Instagram, or all orders if unsure.'}];
+const FCONV=[ // from step i to i+1: healthy range for a small creator account
+ {lo:.02,hi:.05,tip:'Few people who see a post visit your profile. Hooks that promise a result ("plan january in 10 minutes") and a clear "more on my profile" line lift this.'},
+ {lo:.10,hi:.20,tip:'Visitors look at the profile but don\'t tap the link. Make the bio say what they get and why to tap, and pin a post that shows Rapi.'},
+ {lo:.50,hi:.80,tip:'People tap the link but few reach Etsy. The page behind the link should show your planners first, with one tap to each Etsy listing.'},
+ {lo:.01,hi:.03,tip:'Etsy visitors don\'t buy yet. Check the first listing photo, price, reviews and a launch discount code.'}];
+const fData=w=>state.funnel[w]||{};
+const autoReach=w=>POSTS.filter(p=>p.d>=w&&p.d<=addDays(w,6)).reduce((a,p)=>a+(+p.reach||0),0);
+const fVal=(w,k)=>{const v=fData(w)[k];if(v!==undefined&&v!=='')return +v;return k==='reach'?autoReach(w):null};
+function funnelTotal(k){return Object.keys(state.funnel).reduce((a,w)=>a+(+(state.funnel[w]||{})[k]||0),0)}
+const pct=x=>x==null||!isFinite(x)?'–':(x*100>=10?(x*100).toFixed(0):(x*100).toFixed(1))+'%';
+function renderFunnel(){
+  if(!$('funnel'))return;const w=fWeek,end=addDays(w,6),cur=weekStart(todayStr());
+  $('fWeekLbl').textContent='From people seeing your posts to Etsy orders';
+  $('fWeekRange').textContent=(w===cur?'This week · ':'')+fmt(w,{day:'numeric',month:'short'})+' to '+fmt(end,{day:'numeric',month:'short',year:'numeric'});
+  $('fNext').disabled=w>=cur;
+  const vals=FSTEPS.map(s=>fVal(w,s.k)),top=Math.max(1,...vals.map(v=>v||0));
+  let weakest=-1,worst=Infinity;
+  const conv=FCONV.map((c,i)=>{const a=vals[i],b=vals[i+1];if(a==null||b==null||!a)return null;const r=b/a;const score=r/c.lo;if(score<worst&&score<1){worst=score;weakest=i}return r});
+  let h='';FSTEPS.forEach((s,i)=>{const v=vals[i];const width=v==null?40:Math.max(34,Math.round(100*Math.pow((v||0)/top,.35)));
+    h+=`<div class="fstep c-${s.c}${weakest===i||weakest+1===i&&false?' weak':''}" style="--w:${width}%">${I(s.ic)}<span>${esc(s.t)}<small>${v==null?'not filled in':''}</small></span><b>${v==null?'–':esc(Math.round(v).toLocaleString('en-GB'))}</b></div>`;
+    if(i<FCONV.length){const r=conv[i],c=FCONV[i];h+=`<div class="fconv">${I('trend')}<span>${r==null?'–':`<b class="${r>=c.lo?'ok':'lo'}">${pct(r)}</b>`} move on · healthy ${pct(c.lo)} to ${pct(c.hi)}</span></div>`}});
+  $('funnel').innerHTML=h;
+  const filled=vals.filter(v=>v!=null).length;
+  $('fTip').innerHTML=I('spark')+'<span>'+esc(weakest>=0?'Weakest step: '+FSTEPS[weakest].t.toLowerCase()+' to '+FSTEPS[weakest+1].t.toLowerCase()+'. '+FCONV[weakest].tip:filled<3?'Fill in this week\'s numbers to see which step loses the most people.':'Every step you filled in is in a healthy range. Keep the posting rhythm and watch next week.')+'</span>';
+  const d=fData(w);
+  $('fForm').innerHTML=FSTEPS.map(s=>`<label class="f">${esc(s.t)}<input type="number" min="0" data-fk="${s.k}" value="${esc(d[s.k]??'')}" placeholder="${s.k==='reach'?esc(autoReach(w)+' from posts'):''}"><span class="small" style="font-weight:400">${esc(s.how)}</span></label>`).join('')+`<label class="f">Revenue (USD)<input type="number" min="0" step="0.01" data-fk="revenue" value="${esc(d.revenue??'')}"><span class="small" style="font-weight:400">Etsy Shop Manager: Stats, revenue for the week.</span></label>`;
+  const orders=funnelTotal('orders'),rev=funnelTotal('revenue'),taps=funnelTotal('taps'),weeks=Object.keys(state.funnel).filter(k=>Object.values(state.funnel[k]||{}).some(v=>v!==''&&v!=null)).length;
+  $('fTotals').innerHTML=[['bag','sage',orders,'orders'],['spark','butter','$'+rev.toFixed(rev%1?2:0),'revenue'],['link','peach',taps,'link taps'],['calendar','sky',weeks,'weeks tracked']].map(x=>`<div class="mt glass"><span class="ic c-${x[1]}">${I(x[0])}</span><b>${esc(x[2])}</b><p class="small">${esc(x[3])}</p></div>`).join('');
+  const ws=Object.keys(state.funnel).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().reverse().slice(0,10);
+  $('fHistory').innerHTML=ws.length?`<table class="wk"><thead><tr><th>Week of</th><th>Reached</th><th>Visits</th><th>Taps</th><th>Etsy</th><th>Orders</th><th>Revenue</th></tr></thead><tbody>${ws.map(k=>{const r=state.funnel[k]||{},c=x=>r[x]===undefined||r[x]===''?'–':esc(r[x]);return `<tr><td>${esc(fmt(k,{day:'numeric',month:'short'}))}</td><td>${r.reach===undefined||r.reach===''?esc(autoReach(k)):c('reach')}</td><td>${c('visits')}</td><td>${c('taps')}</td><td>${c('etsy')}</td><td>${c('orders')}</td><td>${r.revenue===undefined||r.revenue===''?'–':'$'+esc((+r.revenue).toFixed(2))}</td></tr>`}).join('')}</tbody></table>`:'<p class="small">No weeks filled in yet. Your first week starts '+esc(fmt(cur,{weekday:'long',day:'numeric',month:'long'}))+'.</p>';
+}
+let fTimer;
+$('fForm').addEventListener('input',e=>{const k=e.target.dataset.fk;if(!k)return;const w=fWeek,v=e.target.value===''?'':Math.max(0,+e.target.value);clearTimeout(fTimer);fTimer=setTimeout(()=>{save('funnel',w,{...fData(w),[k]:v});$('fSaved').textContent='Saved.';const ae=document.activeElement&&document.activeElement.dataset.fk;renderFunnel();if(ae){const el=$('fForm').querySelector(`[data-fk="${ae}"]`);if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(err){}}}renderGoals();renderNpc()},600)});
+$('fPrev').onclick=()=>{fWeek=addDays(fWeek,-7);renderFunnel()};
+$('fNext').onclick=()=>{const c=weekStart(todayStr());if(fWeek<c){fWeek=addDays(fWeek,7);renderFunnel()}};
+
+/* next post + this week's sales card */
+const BALI_OFF='+08:00';
+let npcIdea=null;
+function nextIdea(){const now=Date.now();return IDEAS.find(i=>stOf(i.id)!=='posted'&&new Date(i.d+'T08:00:00'+BALI_OFF).getTime()+3600e3>now)||null}
+function renderNpc(){
+  if(!$('npc'))return;npcIdea=nextIdea();const i=npcIdea;
+  if(!i){$('npcTitle').textContent='This month\'s calendar is done';$('npcHook').textContent='Ask Claude for next month\'s ideas.';$('npcThumb').innerHTML='<span class="c-sage" style="display:grid;place-items:center;width:100%;height:100%">'+I('check')+'</span>';$('cd').hidden=true;$('npcCap').hidden=true;$('npcWhen').textContent='All posted';}
+  else{$('cd').hidden=false;$('npcCap').hidden=false;$('npcThumb').innerHTML=thumb(i);$('npcTitle').textContent=i.title;$('npcHook').textContent=i.hook;
+    $('npcWhen').innerHTML=I(i.f==='Reel'?'video':'layers')+esc((i.d===todayStr()?'Today':fmt(i.d,{weekday:'long',day:'numeric',month:'short'}))+', 08:00 · '+i.f);}
+  const w=weekStart(todayStr()),d=fData(w),v=k=>d[k]===undefined||d[k]===''?'–':String(Math.round(+d[k]));
+  $('npcWeek').textContent='This week, from '+fmt(w,{day:'numeric',month:'short'});
+  $('npcNums').innerHTML=[['c-peach',v('taps'),'link taps'],['c-butter',v('etsy'),'Etsy visits'],['c-sage',v('orders'),'orders'],['c-lilac',d.revenue===undefined||d.revenue===''?'–':'$'+(+d.revenue).toFixed(+d.revenue%1?2:0),'revenue']].map(x=>`<div class="${x[0]}"><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('');
+  $('npcFill').textContent=['taps','etsy','orders'].some(k=>d[k]!==undefined&&d[k]!=='')?'Update this week\'s numbers':'Fill in this week\'s numbers';
+  tickNpc();
+}
+function tickNpc(){
+  const i=npcIdea;if(!i||!$('cdD'))return;let ms=new Date(i.d+'T08:00:00'+BALI_OFF).getTime()-Date.now();
+  if(ms<=0){$('cdD').textContent='0';$('cdH').textContent='00';$('cdM').textContent='00';$('cdS').textContent='00';$('npcWhen').innerHTML=I('clock')+'Posting time now';if(ms<-3600e3)renderNpc();return}
+  const s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+  setDig('cdD',String(dd));setDig('cdH',String(hh).padStart(2,'0'));setDig('cdM',String(mm).padStart(2,'0'));setDig('cdS',String(ss).padStart(2,'0'));
+}
+$('npcCap').onclick=()=>{if(npcIdea)goIdea(npcIdea.id)};
+
+/* digits */
+function setDig(id,v){const el=$(id);if(!el||el.textContent===v)return;el.textContent=v;if(RM)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+
+/* themes */
+const PALS=[['sage','Sage','#a9c3a0','#cfc2f2'],['lavender','Lavender','#cfc2f2','#f6c6d5'],['peach','Peach','#ffd2bf','#fbe7a3'],['ocean','Ocean','#bfdcf4','#b8e6dc'],['butter','Sunny','#fbe7a3','#d8ecb8'],['rose','Rose','#f6c6d5','#ffd2bf'],['cloud','Cloud','#e2e2de','#d6dbe0']];
+$('themeBtn').innerHTML=I('palette');
+$('swatches').innerHTML=PALS.map(p=>`<button type="button" data-pal="${p[0]}" aria-pressed="false"><i style="background:linear-gradient(135deg,${p[2]},${p[3]})"></i>${p[1]}</button>`).join('');
+function prefs(){return Object.assign({p:'sage',m:'auto'},LS.get('ui')||{},state.prefs.ui||{})}
+function applyPrefs(){
+  const u=prefs(),r=document.documentElement;
+  if(u.p&&u.p!=='sage')r.dataset.palette=u.p;else delete r.dataset.palette;
+  if(u.m==='light'||u.m==='dark')r.dataset.theme=u.m;else delete r.dataset.theme;
+  document.querySelectorAll('#swatches [data-pal]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pal===u.p)));
+  document.querySelectorAll('#modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===u.m)));
+}
+function setPref(k,v){const u={...prefs(),[k]:v};LS.set('ui',u);save('prefs','ui',u);applyPrefs();if(typeof renderAll==='function')renderAll()}
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(b)setPref('p',b.dataset.pal)});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setPref('m',b.dataset.mode)});
+function togglePop(open){const pop=$('themePop');open=open===undefined?!pop.classList.contains('open'):open;pop.classList.toggle('open',open);$('themeBtn').setAttribute('aria-expanded',String(open));if(open)(pop.querySelector('[aria-pressed=true]')||pop.querySelector('button')).focus()}
+$('themeBtn').addEventListener('click',e=>{e.stopPropagation();togglePop()});
+document.addEventListener('click',e=>{if(!e.target.closest('#themePop')&&$('themePop').classList.contains('open'))togglePop(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('themePop').classList.contains('open')){togglePop(false);$('themeBtn').focus()}});
+applyPrefs();
+
+/* sliding tab pill */
+function movePill(){
+  const nav=$('tabs'),a=nav.querySelector('a[aria-current=page]');if(!a)return;
+  let pill=nav.querySelector('.pill');if(!pill){pill=document.createElement('span');pill.className='pill';pill.setAttribute('aria-hidden','true');nav.prepend(pill);nav.classList.add('haspill')}
+  pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+a.offsetLeft+'px)';
+}
+addEventListener('resize',movePill);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+
+/* pointer effects: tilt, glare, background parallax */
+const FINE=matchMedia('(pointer:fine)').matches;
+const TILT='.hero>.glass,.note:not(.add),.folder,.kpi,.goal';
+if(FINE&&!RM){
+  let cur=null,raf=0,last=null;
+  document.addEventListener('pointermove',e=>{last=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const ev=last;
+    const bg=document.querySelector('.bgfx');bg.style.setProperty('--px',(ev.clientX/innerWidth-.5).toFixed(3));bg.style.setProperty('--py',(ev.clientY/innerHeight-.5).toFixed(3));
+    const el=ev.target.closest&&ev.target.closest(TILT);
+    if(cur&&cur!==el){cur.style.rotate='';cur.classList.remove('glare');cur=null}
+    if(!el)return;cur=el;el.classList.add('tilt');
+    const r=el.getBoundingClientRect(),dx=(ev.clientX-r.left)/r.width-.5,dy=(ev.clientY-r.top)/r.height-.5;
+    const big=r.width>500?3:6,ang=Math.min(1,Math.hypot(dx,dy)*2)*big;
+    el.style.rotate=`${(-dy).toFixed(3)} ${dx.toFixed(3)} 0 ${ang.toFixed(2)}deg`;
+    if(el.classList.contains('glass')){el.classList.add('glare');el.style.setProperty('--gx',((dx+.5)*100).toFixed(1)+'%');el.style.setProperty('--gy',((dy+.5)*100).toFixed(1)+'%')}
+  })},{passive:true});
+  document.addEventListener('pointerleave',()=>{if(cur){cur.style.rotate='';cur.classList.remove('glare');cur=null}});
+}
+
+/* ripple */
+document.addEventListener('pointerdown',e=>{
+  if(RM)return;const b=e.target.closest('button,nav.tabs a');if(!b||b.closest('.sw'))return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');
+  sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(sp);setTimeout(()=>sp.remove(),650);
+});
+
+/* confetti */
+function confetti(from){
+  if(RM)return;const cv=$('fx'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;
+  const dpr=devicePixelRatio||1;cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.scale(dpr,dpr);
+  const cs=getComputedStyle(document.documentElement),cols=['--b1','--b2','--b3','--b4','--b5','--sageD'].map(v=>cs.getPropertyValue(v).trim()||'#a9c3a0');
+  const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
+  const ox=r.left+r.width/2,oy=r.top+r.height/2;
+  const ps=Array.from({length:110},()=>{const a=Math.random()*Math.PI*2,v=4+Math.random()*7;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,s:5+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)],round:Math.random()<.35}});
+  const t0=performance.now();
+  (function frame(t){const k=(t-t0)/1800;ctx.clearRect(0,0,innerWidth,innerHeight);
+    ps.forEach(p=>{p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;ctx.save();ctx.globalAlpha=Math.max(0,1-k);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+      if(p.round){ctx.beginPath();ctx.arc(0,0,p.s/2,0,7);ctx.fill()}else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+    if(k<1)requestAnimationFrame(frame);else ctx.clearRect(0,0,innerWidth,innerHeight)})(t0);
+}
+
+
+const TABS=[['today','sun','Today'],['profile','users','Profile'],['performance','chart','Performance'],['similar','trend','Similar'],['ideas','bulb','Ideas'],['calendar','calendar','Calendar'],['funnel','funnel','Funnel'],['products','folder','Products'],['goals','target','Goals'],['autopost','send','Auto-post']];
+$('tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}">${I(t[1])}${t[2]}</a>`).join('');
+const VIEWS=TABS.map(t=>t[0]);
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  $('tabs').querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+  const sec=$('v-'+v);sec.querySelectorAll('.anim').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation=''});
+  requestAnimationFrame(movePill);
+  if(v==='performance')renderPerf();if(v==='similar')renderSimilar();if(v==='goals')renderGoals();if(v==='today')renderToday();if(v==='profile')renderProfile();if(v==='products')renderProducts();if(v==='funnel')renderFunnel();
+}
+addEventListener('hashchange',route);
+
+function renderAll(){renderTop();renderToday();renderProfile();renderPerf();renderSimilar();renderIdeas();renderCalendar();renderProducts();renderFunnel();renderGoals()}
+tick();renderAll();route();setInterval(tick,1000);
+
+/* outside Claude: read live.json, which a scheduled job refreshes every hour */
+async function fileLive(manual){
+  if(liveBusy)return;liveBusy=true;if(manual)liveStatus(liveOk?'on':'','Refreshing');
+  try{
+    const r=await fetch('live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+    const d=await r.json();if(!d||!d.profile)throw new Error('empty');
+    const at=Date.parse(d.at)||Date.now();
+    LIVE={profile:d.profile,media:Array.isArray(d.media)?d.media:(LIVE.media||[]),at};LS.set('live',LIVE);liveOk=true;
+    applyLive();renderProfile();renderTop();
+    liveStatus('on','Live · updated '+ago(at),'Instagram data updates every hour.');
+  }catch(e){liveStatus(LIVE.at?'warn':'off','Couldn\'t refresh','Showing the last copy.')}
+  finally{liveBusy=false}
+}
+if(!(window.claude&&claude.use)){
+  setTimeout(()=>{renderProducts();fileLive(false)},0);
+  $('liveBtn').onclick=()=>fileLive(true);
+  setInterval(()=>{if(document.visibilityState==='visible')fileLive(false)},300000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fileLive(false)});
+}
+if(window.claude&&claude.use){
+  claude.use('db').then(d=>{
+    if(!d)return;db=d;$('saveNote').textContent='Ticks are saved to your Claude account.';
+    COLS.forEach(col=>{
+      db.collection(col).onSnapshot(snap=>{
+        if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+        const o={};snap.docs.forEach(x=>{o[x.id]={...x.data()}});
+        if(col==='notes'&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.note)return;
+        state[col]={...state[col],...o};LS.set(col,state[col]);
+        if(col==='prefs')applyPrefs();if(col==='checks'||col==='notes')renderToday();if(col==='ideas'){renderCalendar();renderGoals()}if(col==='rivals')renderSimilar();if(col==='funnel'||col==='ideas')renderNpc();if(col==='funnel'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.fk))renderFunnel();if(col==='products'&&!$('pd').open)renderProducts();if(col==='goals'&&!(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.goal))renderGoals();
+      },()=>{});
+    });
+    db.doc('snap/ig').onSnapshot(s=>{
+      if(!s.exists)return;const v=s.data();
+      if(v&&Array.isArray(v.posts)&&v.posts.length)POSTS=v.posts.map(p=>({...p}));
+      if(v&&v.profile)PROFILE={...PROFILE,...v.profile};
+      renderAll();
+    },()=>{});
+  }).catch(()=>{});
+  claude.use('assets').then(a=>{assets=a||null;renderProducts()}).catch(()=>{assets=null;renderProducts()});
+  claude.use('mcp').then(m=>{mcp=m||null;if(mcp)liveFetch(false);else liveStatus('off','Live view unavailable here','Showing the copy from '+PROFILE.snap+'.')}).catch(()=>liveStatus('off','Live view unavailable here',''));
+  claude.use('room').then(async room=>{
+    const btn=$('askBtn'),note=$('askNote');
+    const can=await room?.canSendToClaudeSession?.().catch(()=>'off');
+    btn.hidden=can!=='available';
+    const deliver='userActivation' in MessageEvent.prototype?'send':'stage';
+    btn.onclick=()=>{note.textContent='';room.sendToClaudeSession({request:'Update the Instagram data in Luma\'s Notes Studio'},{deliver}).then(()=>{note.textContent='Check the channel.'}).catch(()=>{note.textContent='This may not have reached Claude.'})};
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
