@@ -21,14 +21,37 @@ PROFILE_ARGS = {"ig_user_id": "me", "fields": "id,username,name,account_type,fol
 MEDIA_ARGS = {"ig_user_id": "me", "fields": "id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count", "limit": 12}
 
 
-def call(method, path, body=None):
-    req = urllib.request.Request(API + path, method=method, headers={"x-api-key": KEY, "Content-Type": "application/json", "Accept": "application/json"})
+# Composio has several key types, each sent in its own header. Try them in
+# turn and keep the first one the API accepts.
+HEADERS = ["x-api-key", "x-user-api-key", "x-org-api-key", "x-consumer-api-key", "Authorization"]
+AUTH = None
+
+
+def _request(method, path, body, header):
+    value = ("Bearer " + KEY) if header == "Authorization" else KEY
+    req = urllib.request.Request(API + path, method=method, headers={header: value, "Content-Type": "application/json", "Accept": "application/json"})
     data = json.dumps(body).encode() if body is not None else None
-    try:
-        with urllib.request.urlopen(req, data, timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"Composio {method} {path} failed: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
+    with urllib.request.urlopen(req, data, timeout=60) as r:
+        return json.load(r)
+
+
+def call(method, path, body=None):
+    global AUTH
+    tried = [AUTH] if AUTH else HEADERS
+    last = None
+    for header in tried:
+        try:
+            res = _request(method, path, body, header)
+            if AUTH is None:
+                print("Composio accepted the key in header:", header)
+            AUTH = header
+            return res
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code} {e.read().decode(errors='replace')[:300]}"
+            print(f"{header}: {last}")
+            if e.code not in (400, 401, 403) or AUTH:
+                break
+    sys.exit(f"Composio {method} {path} failed: {last}")
 
 
 def execute(slug, account, args):
