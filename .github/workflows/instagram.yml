@@ -21,8 +21,8 @@ jobs:
       - name: Fetch Instagram data
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
-          COMPOSIO_CONNECTED_ACCOUNT_ID: ${{ secrets.COMPOSIO_CONNECTED_ACCOUNT_ID }}
-          IG_USERNAME: lumasnotes
+          COMPOSIO_MCP_URL: ${{ vars.COMPOSIO_MCP_URL }}
+          IG_ACCOUNT: lumasnotes
         run: python3 scripts/refresh_instagram.py
       - name: Commit live.json
         run: |
